@@ -1,0 +1,52 @@
+{
+  "announce_devices_present_at_startup": true,
+  "away_after_seconds": 90,
+  "devices": [
+    {
+      "ip": "192.168.1.50",
+      "mac": "aa:bb:cc:dd:ee:01",
+      "name": "alice-phone",
+      "webhook_url": "http://192.168.1.10:8123/api/webhook/${ALICE_WEBHOOK_ID}",
+      "windows": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "end": "19:00",
+          "start": "17:00"
+        }
+      ]
+    },
+    {
+      "mac": "aa:bb:cc:dd:ee:02",
+      "name": "bob-phone",
+      "webhook_url": "http://192.168.1.10:8123/api/webhook/${BOB_WEBHOOK_ID}",
+      "windows": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "end": "20:30",
+          "start": "18:30"
+        }
+      ]
+    }
+  ],
+  "interface": "wlan0",
+  "probe_interval_fast": 0.4,
+  "probe_interval_slow": 2.0,
+  "send_left_events": false,
+  "state_file": "/var/lib/homecoming/state.json",
+  "sweep_interval_fast": 4.0,
+  "sweep_interval_slow": 30.0
+}

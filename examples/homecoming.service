@@ -1,0 +1,43 @@
+# systemd unit for Homecoming.
+#
+# Install:
+#   sudo useradd --system --no-create-home homecoming
+#   sudo install -m 0755 homecoming.py /usr/local/bin/homecoming
+#   sudo install -d -m 0750 -o root -g homecoming /etc/homecoming
+#   sudo install -m 0640 -o root -g homecoming config.json /etc/homecoming/config.json
+#   sudo install -m 0644 examples/homecoming.service /etc/systemd/system/
+#   # Webhook secrets live here, readable only by root:
+#   #   /etc/homecoming/environment  ->  ALICE_WEBHOOK_ID=...
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now homecoming
+#
+# The service does NOT run as root. It gets exactly one extra power,
+# CAP_NET_RAW, which is what raw packet sockets require.
+
+[Unit]
+Description=Homecoming (home-arrival detection by MAC address)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=homecoming
+Group=homecoming
+ExecStart=/usr/local/bin/homecoming --config /etc/homecoming/config.json
+EnvironmentFile=-/etc/homecoming/environment
+Restart=always
+RestartSec=3
+
+# Least privilege: raw sockets without full root.
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+StateDirectory=homecoming
+MemoryMax=64M
+CPUQuota=20%
+
+[Install]
+WantedBy=multi-user.target

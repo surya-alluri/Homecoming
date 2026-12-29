@@ -1,0 +1,32 @@
+# Example Home Assistant automation for Homecoming.
+#
+# 1. In Home Assistant, create an automation with a Webhook trigger and
+#    copy its webhook ID. Keep "local_only" behaviour by only exposing
+#    Home Assistant on your LAN, or use a long random webhook ID.
+# 2. Put that ID in the watcher's environment (never in the config file):
+#       ALICE_WEBHOOK_ID=<the-id-from-home-assistant>
+# 3. Adapt the conditions/actions below. The watcher reports every
+#    arrival edge; Home Assistant decides what an arrival *means*
+#    (time window, once per day, which lights, ...).
+
+alias: "Alice arrived home"
+description: "Turn on the hallway light when Alice's phone joins home Wi-Fi in the evening."
+mode: single
+trigger:
+  - platform: webhook
+    webhook_id: !secret alice_arrival_webhook_id
+    allowed_methods:
+      - POST
+    local_only: true
+condition:
+  # Only in the evening, and only if the light is not already on.
+  - condition: time
+    after: "17:00:00"
+    before: "23:00:00"
+  - condition: state
+    entity_id: light.hallway
+    state: "off"
+action:
+  - service: light.turn_on
+    target:
+      entity_id: light.hallway
