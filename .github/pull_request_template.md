@@ -7,6 +7,5 @@
 
 - [ ] Tests pass: `python3 -m unittest discover -s tests -v`
 - [ ] New behaviour has tests
-- [ ] README/docs updated if behaviour or config changed
-- [ ] No personal data (real MACs, IPs of private homes, webhook IDs, schedules)
+- [ ] README/docs updated if behaviour or config change
 - [ ] No new dependencies (or justified in the description)
