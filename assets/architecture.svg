@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="How Homecoming detects an arrival: passive listening, ARP probes, subnet sweep, then a webhook">
+  <rect width="1200" height="520" fill="#f4f1ea"/>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="16" fill="#6b675f">
+    <text x="64" y="60">how an arrival is detected</text>
+    <text x="1136" y="60" text-anchor="end">built for home assistant</text>
+  </g>
+  <line x1="64" y1="84" x2="1136" y2="84" stroke="#141414" stroke-width="2"/>
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="64" y="150" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="17" fill="#e4572e">01</text>
+    <text x="64" y="192" font-size="27" font-weight="700" fill="#141414">Listen</text>
+    <text x="64" y="228" font-size="18" fill="#44413b">Any frame from the phone's</text>
+    <text x="64" y="254" font-size="18" fill="#44413b">MAC address. The join</text>
+    <text x="64" y="280" font-size="18" fill="#44413b">announcement is the signal.</text>
+    <line x1="408" y1="128" x2="408" y2="300" stroke="#d8d2c4" stroke-width="1"/>
+    <text x="440" y="150" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="17" fill="#e4572e">02</text>
+    <text x="440" y="192" font-size="27" font-weight="700" fill="#141414">Probe</text>
+    <text x="440" y="228" font-size="18" fill="#44413b">Hand-built ARP requests</text>
+    <text x="440" y="254" font-size="18" fill="#44413b">every 0.4 s inside the</text>
+    <text x="440" y="280" font-size="18" fill="#44413b">expected arrival window.</text>
+    <line x1="784" y1="128" x2="784" y2="300" stroke="#d8d2c4" stroke-width="1"/>
+    <text x="816" y="150" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="17" fill="#e4572e">03</text>
+    <text x="816" y="192" font-size="27" font-weight="700" fill="#141414">Sweep</text>
+    <text x="816" y="228" font-size="18" fill="#44413b">Subnet ARP sweep every 4 s,</text>
+    <text x="816" y="254" font-size="18" fill="#44413b">so a changed DHCP address</text>
+    <text x="816" y="280" font-size="18" fill="#44413b">is found and learned.</text>
+  </g>
+  <line x1="64" y1="356" x2="1136" y2="356" stroke="#d8d2c4" stroke-width="1"/>
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" fill="#141414">
+    <text x="64" y="412">Phone joins Wi-Fi</text>
+    <text x="372" y="412" fill="#e4572e">→</text>
+    <text x="412" y="412" font-weight="700">Homecoming recognises the MAC</text>
+    <text x="862" y="412" fill="#e4572e">→</text>
+    <text x="902" y="412">Webhook fires</text>
+  </g>
+  <text x="64" y="458" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="16" fill="#6b675f">absent → present edge only · 90 s of silence before "left" · ~11 mb ram · effectively no cpu · python standard library only</text>
+</svg>
