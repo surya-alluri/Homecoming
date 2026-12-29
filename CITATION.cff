@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Homecoming in your project, please cite it as below."
+title: "Homecoming"
+abstract: "Instant home-arrival detection by MAC address. No phone app, no GPS, no cloud."
+type: software
+authors:
+  - family-names: "Alluri"
+    given-names: "Surya"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: MIT
+keywords:
+  - home-assistant
+  - presence-detection
+  - arp
+  - mac-address
+  - home-automation

@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to this project are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and versions follow [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-29
+
+### Added
+
+- Passive MAC sniffing via raw `AF_PACKET` sockets: any frame from a watched
+  device means "arrived", typically sub-second after Wi-Fi join.
+- Active ARP probes every 0.4 s inside per-person arrival windows
+  (2 s outside), unicast to the device MAC plus broadcast for its IP.
+- Subnet ARP sweep every 4 s in-window (30 s outside) with automatic
+  learning of changed DHCP addresses, persisted across restarts.
+- Per-device presence state machine with 90 s anti-flap away detection;
+  webhooks fire once on the absent→present edge (optional left events).
+- JSON config with weekday/overnight arrival windows and `${ENV_VAR}`
+  expansion so webhook secrets stay out of the config file.
+- `--check-config` and `--dry-run` modes; masked-MAC logging.
+- Hardened systemd unit (unprivileged user + `CAP_NET_RAW` only),
+  Home Assistant automation example, 16 unit tests, full documentation.
+
+### Notes
+
+- First public release. The detection core ran in production on the
+  author's home network before open-sourcing; this release generalises it
+  (config-driven devices/windows, no personal data) without changing the
+  proven detection timings.

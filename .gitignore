@@ -1,0 +1,19 @@
+# Your real config contains MAC addresses and schedules — never commit it.
+config.json
+*.local.json
+state.json
+environment
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
