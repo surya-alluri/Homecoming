@@ -101,7 +101,7 @@ home network only, then copy the MAC address shown, e.g. `aa:bb:cc:dd:ee:01`.
 ### 2. Configure
 
 ```bash
-git clone https://github.com/Surya1234user/Homecoming.git
+git clone https://github.com/surya-alluri/Homecoming.git
 cd homecoming
 cp examples/config.example.json config.json
 # edit config.json: your interface (check `ip link`), names, MACs, windows

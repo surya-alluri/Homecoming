@@ -19,7 +19,7 @@ Thanks for helping make home-arrival detection app-free and private. 🏠
 ## Development setup
 
 ```bash
-git clone https://github.com/Surya1234user/Homecoming.git
+git clone https://github.com/surya-alluri/Homecoming.git
 cd homecoming
 python3 -m unittest discover -s tests -v   # no network or root needed
 ```
