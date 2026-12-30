@@ -81,6 +81,14 @@ entered, or the watcher restarted with
 `announce_devices_present_at_startup` on. Fixes for each are in
 [Troubleshooting](TROUBLESHOOTING.md#8-it-fires-when-nobody-arrived).
 
+## Is there a video that explains it?
+
+Yes — a [3-minute video](https://www.youtube.com/watch?v=Hju4p2XZQ-4)
+and eight 30-second Shorts (hook, privacy, how it works, family
+arrivals, automations, comparisons, honest limits) on the
+[Homecoming YouTube channel](https://www.youtube.com/@HomecomingHA),
+also embedded in the [Shorts row on the website](https://surya-alluri.github.io/Homecoming/#shorts).
+
 ## Where do I ask for help?
 
 Open an issue with your config (**MACs masked**), the dry-run log
