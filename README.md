@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green.svg"></a>
+  <a href="LICENSE-MIT"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green.svg"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-blue.svg">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-brightgreen.svg">
   <img alt="Platform: Linux" src="https://img.shields.io/badge/platform-Linux-lightgrey.svg">
@@ -28,9 +28,9 @@ but Home Assistant is the home this was built for.)
 
 ---
 
-## 🧒 Explain it like I'm five
+## 📖 Explanation
 
-Imagine a friendly guard sitting inside your home network.
+Think of Homecoming as a watcher sitting inside your home network.
 
 - Every phone wears a **name badge** called a **MAC address**. It never changes
   (for your home Wi-Fi) and no two phones share one.
@@ -38,12 +38,12 @@ Imagine a friendly guard sitting inside your home network.
   *"Hi! I'm here, please give me an address!"* That shout is called DHCP/ARP/mDNS.
 - The guard is **always listening** for those hellos. The instant he hears a badge
   he knows, he presses a button — the **webhook** — and your lights turn on. ⚡
-- Just in case a phone is shy and whispers, the guard also **politely asks**
+- Just in case a phone is shy and whispers, the watcher also **actively probes**
   every 0.4 seconds during the hours that person usually arrives:
   *"Alice's phone, are you there yet?"* (That's an ARP probe.)
-- And every few seconds he does a quick **roll call** of the whole street of
+- And every few seconds it does a quick **roll call** of the whole street of
   addresses (a subnet sweep), in case the phone got a new house number (IP address).
-- If a phone goes quiet for 90 seconds, the guard decides it left — so a phone
+- If a phone goes quiet for 90 seconds, the watcher decides it left — so a phone
   taking a tiny nap never makes the lights flicker on and off.
 
 That's the whole trick: **don't track people. Listen for the hello their phone
@@ -54,6 +54,20 @@ already shouts when it comes home.**
 </p>
 
 ---
+
+## ⭐ Features at a glance
+
+| Feature | Why it matters |
+|---|---|
+| **Three detection paths** | Passive packet listening, active ARP probes and subnet sweep run together — whichever sees the phone first wins |
+| **Window-aware probing** | Different probing intervals inside vs outside each person's expected arrival window |
+| **Anti-flap state machine** | Arrival fires once on the absent→present edge; no repeated triggers from a sleeping phone |
+| **Self-healing IP discovery** | Learns the phone's new IP address automatically when DHCP changes it |
+| **Per-device identity** | Different arrival events for different registered devices — knows *who*, not just *someone* |
+| **Per-device webhooks** | Each device can notify a different automation destination |
+| **No router API** | Works with ordinary LAN infrastructure and locked ISP routers |
+| **Zero dependencies** | Python standard library only — nothing to install |
+| **Low resource usage** | Approximately 11 MB RAM and effectively no CPU in the author's home setup |
 
 ## ✨ Why this exists (the pros)
 
@@ -82,6 +96,20 @@ This approach fixes all of that:
 
 ---
 
+### How does it work?
+
+```mermaid
+flowchart TD
+    A[📱 Your phone joins Wi-Fi] --> B[🐧 Linux server detects its MAC address]
+    B --> C[🪝 Webhook notification]
+    C --> D[🏠 Home Assistant automation]
+```
+
+1. **Your phone joins Wi-Fi** and announces itself to the network (DHCP/ARP/mDNS).
+2. **The Linux server detects its MAC address** — passively from that announcement, or via ARP probes/sweep.
+3. **A webhook notification** is POSTed for that specific device.
+4. **Your Home Assistant automation** runs: lights, fan, a welcome-home scene — whatever you configured.
+
 ## 🚀 Quick start
 
 **You need:** an always-on Linux machine on the same home network as the phones
@@ -95,7 +123,7 @@ On the phone, open the details of your home Wi-Fi network. Set
 home network only, then copy the MAC address shown, e.g. `aa:bb:cc:dd:ee:01`.
 
 > Why? Phones randomise their MAC by default for privacy. For *your own home
-> network* you want the stable device MAC so the guard recognises the badge.
+> network* you want the stable device MAC so the watcher recognises the device.
 > Other networks keep the randomised one.
 
 ### 2. Configure
@@ -162,7 +190,7 @@ Webhook payload:
 
 ---
 
-## 🔬 How it works (the grown-up version)
+## 🔬 How it works (technical detail)
 
 Three detection paths run at once; whichever sees the phone first wins:
 
@@ -178,11 +206,21 @@ Three detection paths run at once; whichever sees the phone first wins:
 A tiny state machine per device (`unknown → present → absent → present`) turns
 sightings into clean edges: one `arrived` event, and `left` only after 90 s of
 silence. Full packet-level detail, design decisions and trade-offs are in
-[**docs/HOW_IT_WORKS.md**](docs/HOW_IT_WORKS.md), and
-[**docs/INTERVIEW_GUIDE.md**](docs/INTERVIEW_GUIDE.md) explains the project the
-way I'd talk about it in an interview.
+[**docs/HOW_IT_WORKS.md**](docs/HOW_IT_WORKS.md).
 
-### How it compares
+### How it compares with existing projects
+
+Presence detection is a well-explored space. These projects are excellent at
+what they do — Homecoming simply targets a different point in the design space:
+
+| Project | Main focus |
+|---|---|
+| [room-assistant](https://github.com/mKeRix/room-assistant) | Room-level occupancy and Bluetooth tracking |
+| [openwrt-ha-presence](https://github.com/vjt/openwrt-ha-presence) | Wi-Fi access-point-based presence (OpenWrt RSSI per station) |
+| [ESPectre](https://github.com/francescopace/espectre) | Wi-Fi signal-based (CSI) motion sensing on ESP32 |
+| **Homecoming (this project)** | **Lightweight device-arrival detection on ordinary Linux machines** |
+
+### How it compares by approach
 
 | Approach | Phone app? | Speed | Knows who? | Downsides |
 |---|---|---|---|---|
@@ -228,14 +266,55 @@ validation — no network or root needed.
 - [ ] Optional Home Assistant `device_tracker` template example
 - [ ] IPv6 neighbour-discovery sightings as a fourth detection path
 - [ ] `.deb` / install script
+- [ ] Guided setup wizard (scan LAN, pick devices, write config)
+- [ ] Home Assistant add-on / HACS packaging
+- [ ] Windows support research
+
+## 🔗 References and related projects
+
+### Related presence projects
+
+- [room-assistant](https://github.com/mKeRix/room-assistant) — room-level occupancy and Bluetooth tracking
+- [openwrt-ha-presence](https://github.com/vjt/openwrt-ha-presence) — Wi-Fi access-point-based presence via OpenWrt and MQTT
+- [ESPectre](https://github.com/francescopace/espectre) — Wi-Fi CSI motion sensing on ESP32
+- [iphonedetect](https://github.com/mudape/iphonedetect) — detect sleeping iPhones on the LAN via mDNS probe + ARP cache
+- [Bermuda](https://github.com/agittins/bermuda) — room-level BLE trilateration with ESPHome Bluetooth proxies
+- [ESPresense](https://github.com/ESPresense/ESPresense) — ESP32 BLE indoor positioning nodes over MQTT
+
+### Home Assistant presence integrations
+
+- [Home Assistant](https://www.home-assistant.io/) — the platform Homecoming is built for
+- [Nmap Tracker](https://www.home-assistant.io/integrations/nmap_tracker/) — subnet scanning device tracker
+- [Ping (ICMP)](https://www.home-assistant.io/integrations/ping/) — ping-based presence
+- [UniFi Network](https://www.home-assistant.io/integrations/unifi/) — router/AP-based device tracking
+- [FRITZ!Box](https://www.home-assistant.io/integrations/fritz/) — FRITZ!Box device tracking
+- [ASUSWRT](https://www.home-assistant.io/integrations/asuswrt/) — ASUS router device tracking
+- [OpenWrt (ubus)](https://www.home-assistant.io/integrations/ubus/) — OpenWrt device tracking
+- [Device tracker](https://www.home-assistant.io/integrations/device_tracker/) — how HA models presence
+- [Person](https://www.home-assistant.io/integrations/person/) — combining trackers per human
+- [Webhook trigger](https://www.home-assistant.io/docs/automation/trigger/#webhook-trigger) — what Homecoming fires
+
+### Further reading
+
+- [ARP — RFC 826](https://www.rfc-editor.org/rfc/rfc826) — the protocol behind the probes
+- [DHCP — RFC 2131](https://www.rfc-editor.org/rfc/rfc2131) — why phones announce themselves on join
+- [mDNS — RFC 6762](https://www.rfc-editor.org/rfc/rfc6762) — multicast DNS announcements
 
 ## 🎛️ Vibe-coded, proudly
 
-This project was **vibe-coded**: designed, directed and battle-tested by a human
-on a real home network, with an AI pair-programmer writing much of the code.
+This project was **vibe-coded** with **[Muse](https://muse.ai) by Meta**:
+designed, directed and battle-tested by **Surya Alluri** on a real home
+network, with Muse as the AI pair-programmer writing much of the code.
 Every design decision here — window-aware probing, the 90-second anti-flap rule,
 edge-only webhooks — came from something that actually broke at home first.
 The code is commented to be read and learned from, not just run.
+
+## 🙏 Acknowledgements
+
+- **[Muse](https://muse.ai) by Meta** — AI pair-programmer for the
+  vibe-coded development of this project.
+- The **Home Assistant** community and the authors of the related projects
+  linked above, whose work mapped the design space this project sits in.
 
 ## 🤝 Contributing
 
@@ -244,8 +323,14 @@ If this saved your family from installing another tracking app, a ⭐ means a lo
 
 ## 📜 License
 
-[MIT](LICENSE) — use it, fork it, ship it in your own projects, commercial or
-otherwise. Just keep the copyright notice. No warranty; see the license text.
+Dual-licensed under **MIT OR Apache-2.0** (SPDX: `MIT OR Apache-2.0`) — pick
+whichever suits your project:
+
+- [MIT License](LICENSE-MIT) — short and permissive; keep the copyright notice.
+- [Apache License 2.0](LICENSE-APACHE) — permissive, with an explicit patent grant.
+
+Use it, fork it, ship it in your own projects, commercial or otherwise.
+Copyright © 2026 Surya Alluri. No warranty; see the licence texts.
 
 ---
 
