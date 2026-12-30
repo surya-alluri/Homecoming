@@ -7,12 +7,13 @@ name = "homecoming"
 version = "1.0.0"
 description = "Home Assistant presence detection from Wi-Fi joins: no app, no GPS, no cloud, effectively no CPU."
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "MIT OR Apache-2.0" }
 requires-python = ">=3.9"
 authors = [{ name = "Surya Alluri" }]
 keywords = ["home-assistant", "presence-detection", "arp", "mac-address", "home-automation", "wifi"]
 classifiers = [
     "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Topic :: Home Automation",

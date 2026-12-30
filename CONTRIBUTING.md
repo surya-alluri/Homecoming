@@ -48,3 +48,8 @@ roadmap in the README first.
 
 Be kind, be specific, assume good faith. See
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Licence
+
+Homecoming is dual-licensed under MIT OR Apache-2.0. By contributing, you
+agree your contribution is licensed under the same terms.

@@ -8,7 +8,7 @@ authors:
     given-names: "Surya"
 version: "1.0.0"
 date-released: "2026-12-29"
-license: MIT
+license: MIT OR Apache-2.0
 keywords:
   - home-assistant
   - presence-detection
