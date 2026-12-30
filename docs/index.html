@@ -116,6 +116,15 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--org
 .stat-c b{white-space:nowrap;font-size:clamp(26px,3.2vw,38px);font-weight:850;letter-spacing:-.03em;display:block;line-height:1}
 .stat-c b i{font-style:normal;color:var(--org)}
 .stat-c>span{font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:block;margin-top:9px;line-height:1.5}
+
+/* watch */
+.watch-facade{position:relative;max-width:880px;border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:var(--dark);aspect-ratio:16/9;overflow:hidden}
+.watch-facade img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.watch-facade iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watch-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:1.5px solid var(--ink);background:var(--org);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .18s ease,background .18s ease}
+.watch-play:hover{transform:scale(1.06);background:var(--orgd)}
+.watch-meta{max-width:880px;margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:15px;color:var(--mut)}
+.watch-meta b{color:var(--ink)}
 /* sections */
 section{padding:78px 0}
 .sec-h{max-width:760px;margin-bottom:44px}
@@ -257,7 +266,7 @@ noscript .ns{display:block;background:var(--orgbg);border-bottom:1.5px solid var
    <span>Homecoming<small>BY SURYA ALLURI</small></span>
   </a>
   <nav aria-label="Sections">
-   <a href="#privacy">Privacy</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#compare">Compare</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+   <a href="#watch">Watch</a><a href="#privacy">Privacy</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#compare">Compare</a><a href="#install">Install</a><a href="#faq">FAQ</a>
   </nav>
   <a class="btn pri sm" href="https://github.com/surya-alluri/Homecoming" rel="noopener">Try it on GitHub</a>
  </div>
@@ -318,6 +327,24 @@ noscript .ns{display:block;background:var(--orgbg);border-bottom:1.5px solid var
   <div class="stat-c"><b><span data-count="16">16</span></b><span>Tests · CI 3.9 / 3.11 / 3.12</span></div>
  </div>
 </div>
+
+<!-- WATCH -->
+<section id="watch">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">Watch · 3 minutes</p>
+   <h2>The house knows you&rsquo;re home.</h2>
+   <p>Why Homecoming exists, how it notices an arrival, and what privacy-first presence detection looks like in a real home — no app, no GPS, no cloud.</p>
+  </div>
+  <div class="watch-facade rv" id="watchFacade">
+   <img src="https://img.youtube.com/vi/Hju4p2XZQ-4/hqdefault.jpg" alt="Homecoming video thumbnail — the house knows you&rsquo;re home" loading="lazy" width="880" height="495">
+   <button class="watch-play" id="watchPlay" type="button" aria-label="Play the Homecoming video (3 minutes 2 seconds)">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+   </button>
+  </div>
+  <p class="watch-meta"><span><b>The House Knows You&rsquo;re Home — No App, No GPS, No Cloud</b> · 3:02</span><a href="https://www.youtube.com/watch?v=Hju4p2XZQ-4" rel="noopener">Watch on YouTube</a><a href="https://www.youtube.com/@HomecomingHA" rel="noopener">Homecoming channel</a><span>Player loads only when you press play — nothing is sent to YouTube before that.</span></p>
+ </div>
+</section>
 
 <!-- PRIVACY -->
 <section id="privacy">
@@ -699,6 +726,17 @@ if("IntersectionObserver" in window){
 }else{
   document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
 }
+
+/* ---- watch facade: load YouTube only on click (privacy + speed) ---- */
+var wp=document.getElementById("watchPlay"),wf=document.getElementById("watchFacade");
+if(wp&&wf){wp.addEventListener("click",function(){
+  var f=document.createElement("iframe");
+  f.src="https://www.youtube-nocookie.com/embed/Hju4p2XZQ-4?autoplay=1&rel=0";
+  f.title="The House Knows You're Home — No App, No GPS, No Cloud | Homecoming";
+  f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen=true;f.loading="lazy";
+  wf.innerHTML="";wf.appendChild(f);
+});}
 })();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
