@@ -142,6 +142,23 @@ flowchart TD
 3. **A webhook notification** is POSTed for that specific device.
 4. **Your Home Assistant automation** runs: lights, fan, a welcome-home scene — whatever you configured.
 
+## 📚 Documentation
+
+New here? Start with the [documentation map](docs/README.md) — it routes
+you by goal. The guides:
+
+| Guide | For |
+|---|---|
+| [Configuration guide](docs/CONFIGURATION.md) | Copyable configs: one person, family windows, overnight, tuning |
+| [Home Assistant guide](docs/HOME_ASSISTANT.md) | Webhook setup, payload, testing in the right order |
+| [Running as a service](docs/RUNNING_AS_A_SERVICE.md) | systemd install, logs, update, uninstall |
+| [How it works](docs/HOW_IT_WORKS.md) | The three detection paths and privacy design in detail |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Symptom-by-symptom fixes for "it didn't fire" |
+| [FAQ](docs/FAQ.md) | Quick answers: phones, routers, guests, leaving |
+| [Glossary](docs/GLOSSARY.md) | Every networking word in plain language |
+| [Privacy checklist](docs/PRIVACY_CHECKLIST.md) | Consent, secrets and log hygiene |
+| [Examples guide](examples/README.md) | What each example file is for, in order |
+
 ## 🚀 Quick start
 
 **You need:** an always-on Linux machine on the same home network as the phones
@@ -162,7 +179,7 @@ home network only, then copy the MAC address shown, e.g. `aa:bb:cc:dd:ee:01`.
 
 ```bash
 git clone https://github.com/surya-alluri/Homecoming.git
-cd homecoming
+cd Homecoming
 cp examples/config.example.json config.json
 # edit config.json: your interface (check `ip link`), names, MACs, windows
 python3 homecoming.py --config config.json --check-config
