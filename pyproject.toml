@@ -25,7 +25,10 @@ dependencies = []
 homecoming = "homecoming:main"
 
 [project.urls]
-Documentation = "docs/HOW_IT_WORKS.md"
+Homepage = "https://surya-alluri.github.io/Homecoming/"
+Documentation = "https://surya-alluri.github.io/Homecoming/"
+Repository = "https://github.com/surya-alluri/Homecoming"
+Video = "https://www.youtube.com/watch?v=Hju4p2XZQ-4"
 
 [tool.setuptools]
 py-modules = ["homecoming"]
