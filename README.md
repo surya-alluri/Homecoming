@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Homecoming — no app, no GPS, no cloud" width="100%">
+  <a href="https://surya-alluri.github.io/Homecoming/"><img src="assets/banner.svg" alt="Homecoming — no app, no GPS, no cloud" width="100%"></a>
 </p>
 
 <p align="center">
@@ -10,6 +10,8 @@
   <img alt="Privacy first" src="https://img.shields.io/badge/privacy-first-1f7a4d.svg">
   <img alt="Vibe-coded" src="https://img.shields.io/badge/%F0%9F%8E%9B%EF%B8%8F-vibe--coded-purple.svg">
 </p>
+<p align="center"><a href="https://surya-alluri.github.io/Homecoming/"><img alt="Live website" src="https://img.shields.io/badge/Live_website-Visit_now-1f7a4d?style=for-the-badge"></a></p>
+<p align="center"><a href="https://surya-alluri.github.io/Homecoming/">👉 Take a look at the live website — animated demo, features, comparison and quick start.</a></p>
 
 # Homecoming
 
