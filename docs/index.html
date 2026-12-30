@@ -254,6 +254,36 @@ noscript .ns{display:block;background:var(--orgbg);border-bottom:1.5px solid var
  .ctas .btn{flex:1 1 100%}
  .nav .btn{display:none}
 }
+
+/* shorts carousel */
+.shorts-sec{overflow:hidden}
+.shorts-shell{position:relative;max-width:1180px;margin:0 auto}
+.shorts-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(22px,calc((100% - 270px)/2)) 34px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.shorts-track::-webkit-scrollbar{display:none}
+.short-card{flex:0 0 270px;scroll-snap-align:center;transform:scale(.9);opacity:.48;transition:transform .45s cubic-bezier(.2,.9,.25,1),opacity .45s}
+.short-card.is-centre{transform:scale(1);opacity:1}
+.short-frame{position:relative;aspect-ratio:9/16;background:#0a0a0b;border:1.5px solid #4a4438;overflow:hidden;box-shadow:10px 10px 0 rgba(0,0,0,.45)}
+.short-card.is-centre .short-frame{border-color:var(--org);box-shadow:10px 10px 0 var(--org)}
+.short-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.short-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.short-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.42),transparent 34%,transparent 52%,rgba(10,10,11,.9))}
+.short-kick{position:absolute;top:16px;left:16px;font:700 11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#fff;background:var(--org);padding:6px 9px}
+.short-frame h3{position:absolute;left:18px;right:18px;bottom:18px;color:#fff;font-size:23px;line-height:1.14;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.short-play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:1.5px solid #141414;background:var(--org);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .18s,background .18s}
+.short-play:hover{transform:scale(1.07);background:var(--orgd)}
+.shorts-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:54px;height:54px;border-radius:50%;border:1.5px solid #ece5d5;background:rgba(23,21,18,.88);color:#ece5d5;cursor:pointer;display:grid;place-items:center;transition:background .18s,color .18s,border-color .18s}
+.shorts-btn:hover{background:var(--org);border-color:var(--org);color:#fff}
+.shorts-btn:disabled{opacity:.28;cursor:default;background:rgba(23,21,18,.88);color:#ece5d5;border-color:#5a5344}
+#shortsPrev{left:14px}#shortsNext{right:14px}
+.shorts-meta{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;color:#c9c2b2;font-size:15px}
+.shorts-meta b{color:#fff;font-family:var(--mono)}
+.shorts-meta a{color:#ff8a5c;margin-left:auto}
+@media(max-width:640px){
+ .short-card{flex-basis:min(72vw,270px)}
+ .shorts-track{padding-left:max(18px,calc((100% - min(72vw,270px))/2));padding-right:max(18px,calc((100% - min(72vw,270px))/2));gap:16px}
+ .shorts-btn{width:46px;height:46px}#shortsPrev{left:8px}#shortsNext{right:8px}
+ .shorts-meta a{margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -266,7 +296,7 @@ noscript .ns{display:block;background:var(--orgbg);border-bottom:1.5px solid var
    <span>Homecoming<small>BY SURYA ALLURI</small></span>
   </a>
   <nav aria-label="Sections">
-   <a href="#watch">Watch</a><a href="#privacy">Privacy</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#compare">Compare</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+   <a href="#watch">Watch</a><a href="#shorts">Shorts</a><a href="#privacy">Privacy</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#compare">Compare</a><a href="#install">Install</a><a href="#faq">FAQ</a>
   </nav>
   <a class="btn pri sm" href="https://github.com/surya-alluri/Homecoming" rel="noopener">Try it on GitHub</a>
  </div>
@@ -607,6 +637,120 @@ noscript .ns{display:block;background:var(--orgbg);border-bottom:1.5px solid var
  </div>
 </section>
 
+
+<!-- SHORTS -->
+<section class="dark shorts-sec" id="shorts">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">Shorts · 30 seconds each</p>
+   <h2>Homecoming, in eight quick hits.</h2>
+   <p>Swipe or use the arrows. The centre Short is the one in focus — press play and it runs right here. Player loads only on play: nothing is sent to YouTube before that.</p>
+  </div>
+ </div>
+ <div class="shorts-shell rv">
+  <button class="shorts-btn" id="shortsPrev" type="button" aria-label="Previous Short">
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+  </button>
+  <div class="shorts-track" id="shortsTrack" tabindex="0" aria-label="Homecoming Shorts, scroll left and right">
+    <article class="short-card" data-short data-id="3SvwmU-GFRk" data-title="It Knows You&#x27;re Home — No App, No GPS">
+     <div class="short-frame">
+      <img src="https://img.youtube.com/vi/3SvwmU-GFRk/hqdefault.jpg" alt="It Knows You&#x27;re Home — No App, No GPS — Homecoming Short" loading="lazy" width="270" height="480">
+      <span class="short-shade" aria-hidden="true"></span>
+      <span class="short-kick">01 · The hook</span>
+      <button class="short-play" type="button" aria-label="Play Short: It Knows You&#x27;re Home — No App, No GPS">
+       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <h3>It Knows You&#x27;re Home — No App, No GPS</h3>
+     </div>
+    </article>
+    <article class="short-card" data-short data-id="ObrU9SFKV10" data-title="Router Presence Is Too Slow">
+     <div class="short-frame">
+      <img src="https://img.youtube.com/vi/ObrU9SFKV10/hqdefault.jpg" alt="Router Presence Is Too Slow — Homecoming Short" loading="lazy" width="270" height="480">
+      <span class="short-shade" aria-hidden="true"></span>
+      <span class="short-kick">02 · The problem</span>
+      <button class="short-play" type="button" aria-label="Play Short: Router Presence Is Too Slow">
+       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <h3>Router Presence Is Too Slow</h3>
+     </div>
+    </article>
+    <article class="short-card" data-short data-id="IiXIhgEgh2w" data-title="ARP + DHCP + mDNS = Instant Arrival">
+     <div class="short-frame">
+      <img src="https://img.youtube.com/vi/IiXIhgEgh2w/hqdefault.jpg" alt="ARP + DHCP + mDNS = Instant Arrival — Homecoming Short" loading="lazy" width="270" height="480">
+      <span class="short-shade" aria-hidden="true"></span>
+      <span class="short-kick">03 · How it works</span>
+      <button class="short-play" type="button" aria-label="Play Short: ARP + DHCP + mDNS = Instant Arrival">
+       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <h3>ARP + DHCP + mDNS = Instant Arrival</h3>
+     </div>
+    </article>
+    <article class="short-card" data-short data-id="ADXPvYmeJ6c" data-title="No App. No GPS. No Cloud. Privacy First">
+     <div class="short-frame">
+      <img src="https://img.youtube.com/vi/ADXPvYmeJ6c/hqdefault.jpg" alt="No App. No GPS. No Cloud. Privacy First — Homecoming Short" loading="lazy" width="270" height="480">
+      <span class="short-shade" aria-hidden="true"></span>
+      <span class="short-kick">04 · Privacy</span>
+      <button class="short-play" type="button" aria-label="Play Short: No App. No GPS. No Cloud. Privacy First">
+       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <h3>No App. No GPS. No Cloud. Privacy First</h3>
+     </div>
+    </article>
+    <article class="short-card" data-short data-id="0wV-jqZj8o8" data-title="Mom&#x27;s Home → Lights On Automatically">
+     <div class="short-frame">
+      <img src="https://img.youtube.com/vi/0wV-jqZj8o8/hqdefault.jpg" alt="Mom&#x27;s Home → Lights On Automatically — Homecoming Short" loading="lazy" width="270" height="480">
+      <span class="short-shade" aria-hidden="true"></span>
+      <span class="short-kick">05 · Family arrival</span>
+      <button class="short-play" type="button" aria-label="Play Short: Mom&#x27;s Home → Lights On Automatically">
+       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <h3>Mom&#x27;s Home → Lights On Automatically</h3>
+     </div>
+    </article>
+    <article class="short-card" data-short data-id="T70hbbk0kNc" data-title="One Arrival → Whole Home Reacts">
+     <div class="short-frame">
+      <img src="https://img.youtube.com/vi/T70hbbk0kNc/hqdefault.jpg" alt="One Arrival → Whole Home Reacts — Homecoming Short" loading="lazy" width="270" height="480">
+      <span class="short-shade" aria-hidden="true"></span>
+      <span class="short-kick">06 · Automations</span>
+      <button class="short-play" type="button" aria-label="Play Short: One Arrival → Whole Home Reacts">
+       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <h3>One Arrival → Whole Home Reacts</h3>
+     </div>
+    </article>
+    <article class="short-card" data-short data-id="Bnp9j6c294k" data-title="GPS vs Router Polling vs Homecoming">
+     <div class="short-frame">
+      <img src="https://img.youtube.com/vi/Bnp9j6c294k/hqdefault.jpg" alt="GPS vs Router Polling vs Homecoming — Homecoming Short" loading="lazy" width="270" height="480">
+      <span class="short-shade" aria-hidden="true"></span>
+      <span class="short-kick">07 · Comparison</span>
+      <button class="short-play" type="button" aria-label="Play Short: GPS vs Router Polling vs Homecoming">
+       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <h3>GPS vs Router Polling vs Homecoming</h3>
+     </div>
+    </article>
+    <article class="short-card" data-short data-id="YFb-bduD1H8" data-title="Honest Limits — Then Try It">
+     <div class="short-frame">
+      <img src="https://img.youtube.com/vi/YFb-bduD1H8/hqdefault.jpg" alt="Honest Limits — Then Try It — Homecoming Short" loading="lazy" width="270" height="480">
+      <span class="short-shade" aria-hidden="true"></span>
+      <span class="short-kick">08 · Limits + try it</span>
+      <button class="short-play" type="button" aria-label="Play Short: Honest Limits — Then Try It">
+       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <h3>Honest Limits — Then Try It</h3>
+     </div>
+    </article>
+  </div>
+  <button class="shorts-btn" id="shortsNext" type="button" aria-label="Next Short">
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+ </div>
+ <div class="wrap shorts-meta">
+  <span><b id="shortsNow">1 / 8</b> · <span id="shortsTitle">It Knows You&#x27;re Home — No App, No GPS</span></span>
+  <a href="https://www.youtube.com/@HomecomingHA" rel="noopener">All Shorts on the channel</a>
+ </div>
+</section>
+
 <!-- FINAL CTA -->
 <section class="dark final">
  <div class="wrap rv">
@@ -626,7 +770,7 @@ noscript .ns{display:block;background:var(--orgbg);border-bottom:1.5px solid var
   <span>© 2026 Surya Alluri · Homecoming · MIT OR Apache-2.0</span>
   <span class="mono">no app · no gps · no cloud</span>
   <nav aria-label="Footer">
-   <a href="#how">How it works</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+   <a href="#shorts">Shorts</a><a href="#how">How it works</a><a href="#install">Install</a><a href="#faq">FAQ</a>
    <a href="https://github.com/surya-alluri/Homecoming" rel="noopener">GitHub</a>
   </nav>
  </div>
@@ -725,6 +869,53 @@ if("IntersectionObserver" in window){
   document.querySelectorAll("[data-count]").forEach(function(el){io3.observe(el)});
 }else{
   document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
+}
+
+
+/* ---- shorts carousel: centre focus, click-to-load only ---- */
+var sTrack=document.getElementById("shortsTrack");
+if(sTrack){
+  var sCards=[].slice.call(sTrack.querySelectorAll("[data-short]")),
+      sPrev=document.getElementById("shortsPrev"),sNext=document.getElementById("shortsNext"),
+      sNow=document.getElementById("shortsNow"),sTitle=document.getElementById("shortsTitle"),sActive=0,sTick=false;
+  function sCentre(i,behaviour){
+    i=Math.max(0,Math.min(sCards.length-1,i));
+    var c=sCards[i];
+    sTrack.scrollTo({left:c.offsetLeft-(sTrack.clientWidth-c.offsetWidth)/2,behavior:behaviour||(reduced?"auto":"smooth")});
+  }
+  function sSync(){
+    var mid=sTrack.scrollLeft+sTrack.clientWidth/2,best=0,bd=1e9;
+    sCards.forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});
+    sActive=best;
+    sCards.forEach(function(c,i){c.classList.toggle("is-centre",i===best)});
+    if(sNow)sNow.textContent=(best+1)+" / "+sCards.length;
+    if(sTitle)sTitle.textContent=sCards[best].getAttribute("data-title");
+    if(sPrev)sPrev.disabled=best===0;
+    if(sNext)sNext.disabled=best===sCards.length-1;
+    sTick=false;
+  }
+  sTrack.addEventListener("scroll",function(){if(!sTick){sTick=true;requestAnimationFrame(sSync)}},{passive:true});
+  window.addEventListener("resize",sSync);
+  if(sPrev)sPrev.addEventListener("click",function(){sCentre(sActive-1)});
+  if(sNext)sNext.addEventListener("click",function(){sCentre(sActive+1)});
+  sTrack.addEventListener("keydown",function(e){
+    if(e.key==="ArrowLeft"){e.preventDefault();sCentre(sActive-1)}
+    if(e.key==="ArrowRight"){e.preventDefault();sCentre(sActive+1)}
+  });
+  sCards.forEach(function(card,i){
+    var btn=card.querySelector(".short-play");
+    if(!btn)return;
+    btn.addEventListener("click",function(){
+      if(i!==sActive){sCentre(i);return}
+      var f=document.createElement("iframe");
+      f.src="https://www.youtube-nocookie.com/embed/"+card.getAttribute("data-id")+"?autoplay=1&rel=0&playsinline=1";
+      f.title=card.getAttribute("data-title");
+      f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen=true;f.loading="lazy";
+      card.querySelector(".short-frame").innerHTML="";card.querySelector(".short-frame").appendChild(f);
+    });
+  });
+  sSync();
 }
 
 /* ---- watch facade: load YouTube only on click (privacy + speed) ---- */
