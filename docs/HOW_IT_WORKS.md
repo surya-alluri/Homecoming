@@ -1,8 +1,8 @@
 # How Homecoming works
 
 This document explains the system at packet level: what it listens to, what it
-sends, and why each design decision was made. If you only want the friendly
-version, the README's "explain it like I'm five" section is for you.
+sends, and why each design decision was made. For the plain-language version, see the
+Explanation section in the README.
 
 ## The core insight
 
@@ -159,6 +159,5 @@ examples/
   homecoming.service   hardened systemd unit
 tests/test_homecoming.py       16 unit tests, no network needed
 docs/HOW_IT_WORKS.md        this file
-docs/INTERVIEW_GUIDE.md     how to talk about the project
 docs/TROUBLESHOOTING.md     when it doesn't fire
 ```
