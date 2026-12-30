@@ -40,6 +40,8 @@ but Home Assistant is the home this was built for.)
 Three minutes on why Homecoming exists, how it notices an arrival, and what
 privacy-first presence detection looks like in a real home.
 
+Eight 30-second Shorts explain the hook, privacy, how it works, family arrivals, automations, comparisons and honest limits — watch them in the [Shorts row on the website](https://surya-alluri.github.io/Homecoming/#shorts) or on the [Homecoming YouTube channel](https://www.youtube.com/@HomecomingHA).
+
 ---
 
 ## 🔒 Privacy first — the primary objective
