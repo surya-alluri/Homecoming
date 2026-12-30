@@ -2,6 +2,20 @@
 
 Work through these in order; the first three cover almost every "it didn't fire".
 
+## Find your symptom first
+
+| Symptom | Most likely cause | Go to |
+|---|---|---|
+| Config rejected at startup | JSON, MAC, window or env-var mistake | [1. Check the config](#1-check-the-config-first) |
+| No `arrived` log at all | Randomised MAC, wrong segment, or wrong interface | [3](#3-is-the-phone-using-its-device-mac-on-this-network), [4](#4-same-network-segment), [5](#5-right-interface) |
+| `arrived` logs, automation does nothing | Webhook ID, reachability, or automation conditions | [2](#2-run-in-dry-run-and-watch-the-logs), [9](#9-webhook-fails-in-the-log) |
+| Permission error at startup | Raw socket needs root or `CAP_NET_RAW` | [6](#6-permission-errors) |
+| Detection works but feels slow | Phone joins Wi-Fi slowly, not the watcher | [7](#7-detection-works-but-feels-slow) |
+| Fires when nobody arrived | Rejoin after dropout/reboot, street-range join, restart announce | [8](#8-it-fires-when-nobody-arrived) |
+
+New to the words used here? The [glossary](GLOSSARY.md) explains them
+in plain language, and the [FAQ](FAQ.md) covers the common questions.
+
 ## 1. Check the config first
 
 ```bash
