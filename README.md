@@ -10,6 +10,7 @@
   <img alt="Privacy first" src="https://img.shields.io/badge/privacy-first-1f7a4d.svg">
   <img alt="Vibe-coded" src="https://img.shields.io/badge/%F0%9F%8E%9B%EF%B8%8F-vibe--coded-purple.svg">
 </p>
+<p align="center"><a href="https://www.youtube.com/@HomecomingHA"><img alt="YouTube channel" src="https://img.shields.io/badge/YouTube-%40HomecomingHA-red?style=for-the-badge&logo=youtube"></a></p>
 <p align="center"><a href="https://surya-alluri.github.io/Homecoming/"><img alt="Live website" src="https://img.shields.io/badge/Live_website-Visit_now-1f7a4d?style=for-the-badge"></a></p>
 <p align="center"><a href="https://surya-alluri.github.io/Homecoming/">👉 Take a look at the live website — animated demo, features, comparison and quick start.</a></p>
 
