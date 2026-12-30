@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://surya-alluri.github.io/Homecoming/sitemap.xml

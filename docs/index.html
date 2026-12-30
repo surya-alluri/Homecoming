@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Homecoming — Wi-Fi Presence Detection for Home Assistant</title>
+<meta name="description" content="Homecoming detects the moment a phone joins home Wi-Fi and fires a Home Assistant webhook. No app, no GPS, no cloud — ~11 MB RAM, zero dependencies.">
+<meta name="keywords" content="Home Assistant, presence detection, Wi-Fi, MAC address, ARP, webhook, home automation, Python, open source">
+<meta name="author" content="Surya Alluri">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Homecoming — Wi-Fi Presence Detection for Home Assistant">
+<meta property="og:description" content="Know the moment a phone joins home Wi-Fi. No app. No GPS. No cloud. Built primarily for Home Assistant.">
+<meta property="og:site_name" content="Homecoming">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Homecoming — Wi-Fi Presence Detection for Home Assistant">
+<meta name="twitter:description" content="Know the moment a phone joins home Wi-Fi. No app. No GPS. No cloud. By Surya Alluri.">
+<link rel="canonical" href="https://surya-alluri.github.io/Homecoming/">
+<meta property="og:url" content="https://surya-alluri.github.io/Homecoming/">
+<meta property="og:image" content="https://raw.githubusercontent.com/surya-alluri/Homecoming/main/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Homecoming — know the moment a phone joins home Wi-Fi. No app, no GPS, no cloud.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/surya-alluri/Homecoming/main/assets/social-preview.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="https://surya-alluri.github.io/Homecoming/sitemap.xml">
+<meta name="theme-color" content="#e4572e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4f1ea'/%3E%3Cpath d='M12 34 32 16l20 18v18H38V40H26v12H12z' fill='none' stroke='%23141414' stroke-width='4'/%3E%3Ccircle cx='32' cy='33' r='5' fill='%23e4572e'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Homecoming","description":"Instant home-arrival detection by MAC address for Home Assistant. No phone app, no GPS, no cloud, effectively no CPU.","author":{"@type":"Person","name":"Surya Alluri","url":"https://github.com/surya-alluri"},"codeRepository":"https://github.com/surya-alluri/Homecoming","programmingLanguage":"Python","runtimePlatform":"Linux, Python 3.9+","license":"MIT OR Apache-2.0","keywords":"home-assistant, presence-detection, arp, mac-address, webhook, wifi"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does Homecoming need an app on the phone?","acceptedAnswer":{"@type":"Answer","text":"No. It listens on your home network for the phone joining Wi-Fi. Nothing is installed on the phone and no location permission is needed."}},
+{"@type":"Question","name":"What hardware does Homecoming need?","acceptedAnswer":{"@type":"Answer","text":"Any always-on Linux machine on the same LAN as the phones — an old laptop, Raspberry Pi or mini PC — running Python 3.9 or newer."}},
+{"@type":"Question","name":"Does it work without Home Assistant?","acceptedAnswer":{"@type":"Answer","text":"Yes. Home Assistant is the primary target, but anything that accepts an HTTP POST webhook works, such as Node-RED or your own script."}},
+{"@type":"Question","name":"Is my location tracked?","acceptedAnswer":{"@type":"Answer","text":"No GPS and no cloud. Detection happens locally on your network; nothing leaves home except the webhook you configure."}}]}
+</script>
+<style>
+:root{--paper:#f4f1ea;--white:#fffdf9;--ink:#141414;--mut:#57534b;--line:#d8d2c4;--org:#e4572e;--orgd:#b93a17;--orgbg:#fdeee7;--dark:#171512;--ok:#1c7a3d;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+::selection{background:var(--org);color:#fff}
+a{color:var(--orgd);text-underline-offset:3px}a:hover{color:var(--org)}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+h3{font-size:20px;font-weight:750}
+p{margin:0}.lede{font-size:clamp(18px,2.2vw,21px);color:#33302a}
+.mono{font-family:var(--mono)}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(244,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.brand svg{flex:none}.brand small{font:600 10px var(--mono);letter-spacing:.14em;color:var(--orgd);display:block}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:10px 11px;min-height:40px;display:inline-flex;align-items:center}
+.nav nav a:hover{color:var(--orgd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border:1.5px solid var(--ink);font-weight:750;font-size:16px;text-decoration:none;cursor:pointer;background:transparent;color:var(--ink);transition:transform .18s ease,background .18s ease,color .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--orgd);border-color:var(--orgd);color:#fff}
+.btn.pri:hover{background:var(--org);color:#fff}
+.btn.sm{min-height:42px;padding:8px 16px;font-size:15px}
+.nav .btn{margin-left:8px}
+/* hero */
+.hero{border-bottom:1px solid var(--line);background:
+ linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 72px,
+ linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/72px 100%,var(--paper);background-blend-mode:normal}
+.hero .wrap{padding-top:56px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:52px;align-items:center}
+.kick{font:700 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--orgd);display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.kick::before{content:"";width:34px;height:2px;background:var(--org)}
+h1{font-size:clamp(42px,6.2vw,72px);font-weight:850}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--orgd)}
+.hero .lede{margin:24px 0 8px;max-width:34em}
+.hero .mech{font:600 14.5px/1.7 var(--mono);color:var(--mut);margin-bottom:30px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.fine{margin-top:18px;font-size:14px;color:var(--mut)}
+.fine b{color:var(--ink)}
+/* demo panel */
+.demo{background:var(--white);border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.demo-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.dot{width:10px;height:10px;border-radius:50%;background:#c9c2b2;display:inline-block;vertical-align:-1px;margin-right:7px;transition:background .3s}
+.demo.live .dot{background:var(--ok)}
+.frame{display:grid;grid-template-columns:1.25fr 1.25fr .75fr 1.05fr;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.frame div{padding:14px 14px 12px;border-right:1px solid var(--line);min-width:0;transition:background .35s}
+.frame div:last-child{border-right:0}
+.frame span{display:block;font-size:10px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase;margin-bottom:5px}
+.frame b{font-size:12px;font-weight:700;overflow-wrap:anywhere;line-height:1.45;display:block}
+.frame .src b{color:var(--orgd)}
+.frame .hit{background:var(--orgbg)}
+.scene{padding:22px 18px 8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:flex;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);opacity:.38;transition:opacity .4s}
+.steps li:last-child{border-bottom:0}
+.steps .n{flex:none;width:28px;height:28px;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 13px var(--mono);background:var(--white);transition:background .3s,color .3s}
+.steps li.on{opacity:1}.steps li.on .n{background:var(--org);border-color:var(--org);color:#fff}
+.steps b{display:block;font-size:16px;line-height:1.35}
+.steps small{color:var(--mut);font-size:14px;line-height:1.45;display:block}
+.log{background:var(--dark);color:#e8e2d4;font:13.5px/1.75 var(--mono);padding:16px 18px;min-height:104px;overflow-wrap:anywhere}
+.log .t{color:#9a927f}.log .o{color:#ff8a5c}.log .g{color:#7fd79a}
+.log p{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.log p.show{opacity:1;transform:none}
+.demo-f{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 18px;border-top:1px solid var(--line)}
+.demo-f .stat{margin-left:auto;font:600 13px var(--mono);color:var(--mut)}
+.lamp{transition:opacity .4s}
+/* stats */
+.stats{border-bottom:1px solid var(--line);background:var(--white)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0}
+.stat-c{padding:26px 22px;border-right:1px solid var(--line)}
+.stat-c:last-child{border-right:0}
+.stat-c b{white-space:nowrap;font-size:clamp(26px,3.2vw,38px);font-weight:850;letter-spacing:-.03em;display:block;line-height:1}
+.stat-c b i{font-style:normal;color:var(--org)}
+.stat-c>span{font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:block;margin-top:9px;line-height:1.5}
+/* sections */
+section{padding:78px 0}
+.sec-h{max-width:760px;margin-bottom:44px}
+.sec-h .kick{margin-bottom:14px}
+.sec-h p{margin-top:16px;color:#3a372f;font-size:18px}
+.alt{background:var(--white);border-block:1px solid var(--line)}
+.dark{background:var(--dark);color:#f2ede1}
+.dark .sec-h p{color:#c9c2b2}.dark .kick{color:#ff8a5c}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--ink);background:var(--white)}
+.cell{padding:30px 28px;border-right:1px solid var(--line)}
+.cell:last-child{border-right:0}
+.cell .no{font:700 13px var(--mono);color:var(--orgd);letter-spacing:.14em}
+.cell h3{margin:14px 0 10px;font-size:22px}
+.cell p{color:#3a372f;font-size:16px}
+.cell code,.mono-chip{overflow-wrap:anywhere;font:600 13px var(--mono);background:var(--orgbg);padding:2px 7px;color:var(--orgd)}
+.cell .spec{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font:600 13px/1.9 var(--mono);color:var(--mut)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1.5px solid var(--ink)}
+.feat article{padding:26px 30px 26px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:6px}
+.feat article:nth-child(even){padding-left:30px;border-left:1px solid var(--line)}
+.feat svg{margin-top:3px}
+.feat h3{font-size:19px;margin-bottom:6px}
+.feat p{color:#3a372f;font-size:16px}
+/* table */
+.tbl{width:100%;border-collapse:collapse;background:var(--white);border:1.5px solid var(--ink);font-size:15.5px}
+.tbl th,.tbl td{padding:15px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl thead th{font:700 11.5px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mut);border-bottom:1.5px solid var(--ink)}
+.tbl tr.me td{background:var(--orgbg);font-weight:600}
+.tbl tr.me td:first-child{box-shadow:inset 4px 0 0 var(--org)}
+.yes{color:var(--ok);font-weight:800}.no2{color:var(--orgd);font-weight:800}
+/* terminal / install */
+.install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:52px;align-items:start}
+.ol{list-style:none;counter-reset:s;margin:0;padding:0}
+.ol li{counter-increment:s;padding:20px 0 20px 62px;position:relative;border-bottom:1px solid var(--line)}
+.ol li:first-child{padding-top:4px}
+.ol li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:18px;font:800 15px var(--mono);color:#fff;background:var(--ink);width:40px;height:40px;display:grid;place-items:center}
+.ol li:first-child::before{top:2px}
+.ol h3{margin-bottom:5px}.ol p{color:#3a372f;font-size:16px}
+.term{background:var(--dark);color:#ece5d5;border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--org)}
+.term-h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #38332a;font:600 12px var(--mono);letter-spacing:.1em;color:#b7ae99}
+.term-h i{width:11px;height:11px;border-radius:50%;background:#4a4438}
+.term-h i:first-child{background:var(--org)}
+.term{min-width:0}.term pre{margin:0;max-width:100%;padding:20px;font:13.5px/1.9 var(--mono);overflow-x:auto;white-space:pre}
+.term .c{color:#8f8772}.term .p{color:#ff8a5c}.term .g{color:#7fd79a}
+.copyrow{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 20px}
+.copybtn{min-height:42px;padding:9px 16px;background:transparent;border:1px solid #5a5344;color:#ece5d5;font:600 13px var(--mono);cursor:pointer;transition:border-color .2s,color .2s}
+.copybtn:hover{border-color:var(--org);color:#ff8a5c}
+.req{margin-top:22px;border:1px solid var(--line);background:var(--white);padding:20px 22px;font-size:15.5px}
+.req b{font:700 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orgd);display:block;margin-bottom:8px}
+/* config */
+.cfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--ink);background:var(--dark);color:#ece5d5}
+.cfg div{padding:24px;border-right:1px solid #38332a;border-bottom:1px solid #38332a}
+.cfg code{font:700 14px var(--mono);color:#ff8a5c}
+.cfg p{color:#c9c2b2;font-size:15px;margin-top:7px}
+/* limits / roadmap */
+.limits{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px}
+.limits article{padding:22px 0;border-top:1.5px solid var(--ink)}
+.limits h3{display:flex;gap:10px;align-items:baseline}
+.limits h3::before{content:"!";font:800 14px var(--mono);color:#fff;background:var(--org);width:24px;height:24px;flex:none;display:grid;place-items:center;transform:translateY(4px)}
+.limits p{color:#3a372f;margin-top:8px;font-size:16px}
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid #4a4438}
+.road li{padding:24px;border-right:1px solid #38332a}
+.road li:last-child{border-right:0}
+.road span{font:700 11px var(--mono);letter-spacing:.14em;color:#ff8a5c;text-transform:uppercase}
+.road b{display:block;font-size:18px;margin:9px 0 6px}
+.road p{color:#c9c2b2;font-size:14.5px}
+/* faq */
+.faq{border-top:1.5px solid var(--ink);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:750;font-size:18px;padding:20px 44px 20px 0;position:relative;list-style:none;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font:400 28px var(--mono);color:var(--orgd);transition:transform .25s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{padding:0 40px 22px 0;color:#3a372f}
+/* refs + creator */
+.refs{display:flex;flex-wrap:wrap;gap:10px}
+.refs span{font:600 13.5px var(--mono);border:1px solid var(--line);background:var(--white);padding:9px 14px}
+.creator{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:34px;align-items:center;border:1.5px solid var(--ink);background:var(--white);padding:36px;box-shadow:10px 10px 0 var(--ink)}
+.avatar{width:104px;height:104px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 36px var(--serif);position:relative}
+.avatar::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:var(--org)}
+.creator h3{font-size:28px}
+.creator .role{font:700 12px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--orgd);margin:6px 0 10px}
+.creator p{color:#3a372f;max-width:38em}
+.creator .links{display:flex;flex-direction:column;gap:12px}
+/* final */
+.final{text-align:left}
+.final h2{font-size:clamp(38px,6vw,68px);max-width:14em}
+.final h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:#ff8a5c}
+.final .lede{color:#c9c2b2;margin:22px 0 32px;max-width:36em}
+.final .btn{border-color:#ece5d5;color:#ece5d5}.final .btn.pri{background:var(--org);border-color:var(--org);color:#fff}
+footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:14.5px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center}
+footer nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+footer nav a{padding:10px 9px;min-height:40px;display:inline-flex;align-items:center;color:var(--ink);font-weight:600;text-decoration:none}
+/* offline toast */
+#net{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateY(160%);z-index:80;width:min(400px,calc(100vw - 32px));background:var(--ink);color:#f4f1ea;border-left:6px solid var(--org);padding:16px 18px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 18px 44px rgba(20,20,20,.35);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+#net.show{transform:none}
+#net b{display:block;font-size:16px}
+#net p{font-size:14.5px;color:#d8d2c4}
+#net button{margin-left:auto;flex:none;min-width:40px;min-height:40px;background:transparent;border:1px solid #5a5344;color:#f4f1ea;font-size:18px;cursor:pointer}
+#net.online{border-left-color:var(--ok)}
+noscript .ns{display:block;background:var(--orgbg);border-bottom:1.5px solid var(--org);padding:14px 22px;font-weight:600;text-align:center}
+/* reveal */
+.js .rv{transform:translateY(18px);transition:transform .7s ease}
+.js .rv.in{transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}.log p{opacity:1;transform:none}}
+@media(max-width:960px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:44px;padding-top:42px}
+ .grid3,.cfg{grid-template-columns:minmax(0,1fr)}.cell{border-right:0;border-bottom:1px solid var(--line)}.cell:last-child{border-bottom:0}
+ .cfg div{border-right:0}
+ .install{grid-template-columns:minmax(0,1fr);gap:40px}
+ .road{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.road li{border-bottom:1px solid #38332a}
+ .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-c{border-bottom:1px solid var(--line)}.stat-c:last-child{grid-column:span 2}
+ .nav nav{display:none}
+ .creator{grid-template-columns:minmax(0,1fr);padding:28px}.creator .links{flex-direction:row;flex-wrap:wrap}
+}
+@media(max-width:640px){
+ section{padding:56px 0}
+ .feat{grid-template-columns:minmax(0,1fr)}.feat article:nth-child(even){padding-left:0;border-left:0}.feat article{padding-right:0}
+ .limits{grid-template-columns:minmax(0,1fr)}
+ .frame{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.frame div{border-bottom:1px solid var(--line)}
+ .road{grid-template-columns:minmax(0,1fr)}.road li{border-right:0}
+ .tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl tr{border-bottom:1.5px solid var(--ink);padding:8px 0}.tbl td{border-bottom:0;padding:7px 16px}
+ .tbl td::before{content:attr(data-l);display:block;font:700 10.5px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+ .tbl td:first-child{font-size:18px;font-weight:800}.tbl td:first-child::before{display:none}
+ .demo{box-shadow:6px 6px 0 var(--ink)}.term{box-shadow:6px 6px 0 var(--org)}
+ .ctas .btn{flex:1 1 100%}
+ .nav .btn{display:none}
+}
+</style>
+</head>
+<body>
+<noscript><div class="ns">JavaScript is off — no problem. This page is fully readable; only the live demo and copy buttons need it. Homecoming itself needs no cloud at all.</div></noscript>
+
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Homecoming home">
+   <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#141414"/><path d="M12 34 32 16l20 18v18H38V40H26v12H12z" fill="none" stroke="#f4f1ea" stroke-width="4"/><circle cx="32" cy="33" r="5" fill="#e4572e"/></svg>
+   <span>Homecoming<small>BY SURYA ALLURI</small></span>
+  </a>
+  <nav aria-label="Sections">
+   <a href="#how">How it works</a><a href="#features">Features</a><a href="#compare">Compare</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn pri sm" href="https://github.com/surya-alluri/Homecoming" rel="noopener">Try it on GitHub</a>
+ </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <p class="kick">Presence detection · Home Assistant first</p>
+   <h1>Your home knows the moment <em>family arrives.</em></h1>
+   <p class="lede">Know the moment a phone joins home Wi-Fi. <strong>No app. No GPS. No cloud.</strong> Homecoming recognises whose phone it is and fires a webhook — so the lights, fan and welcome-home automations react in about a second.</p>
+   <p class="mech">passive ARP / DHCP / mDNS listening + window-aware ARP probes<br>→ absent→present edge → one webhook → Home Assistant</p>
+   <div class="ctas">
+    <a class="btn pri" href="https://github.com/surya-alluri/Homecoming" rel="noopener">Try Homecoming on GitHub
+     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn" href="#how">See how it works</a>
+   </div>
+   <p class="fine">Free &amp; open source · <b>MIT OR Apache-2.0</b> · one Python file · zero dependencies.<br>Needs an always-on Linux box on your LAN — an old laptop or Raspberry Pi is perfect.</p>
+  </div>
+
+  <div class="demo" id="demo" aria-label="Interactive arrival simulation">
+   <div class="demo-h"><span><span class="dot" aria-hidden="true"></span><span id="demoState">Watcher listening</span></span><span>ethernet frame</span></div>
+   <div class="frame" aria-hidden="true">
+    <div id="fDst"><span>Dst MAC</span><b>ff:ff:ff:ff:ff:ff</b></div>
+    <div class="src" id="fSrc"><span>Src MAC · phone</span><b>aa:bb:cc:dd:ee:01</b></div>
+    <div id="fType"><span>Ethertype</span><b>0x0806 ARP</b></div>
+    <div id="fPay"><span>Payload</span><b>“Hi, I’m home”</b></div>
+   </div>
+   <div class="scene">
+    <ol class="steps" id="steps">
+     <li><span class="n">1</span><div><b>Phone joins home Wi-Fi</b><small>It broadcasts ARP / DHCP / mDNS the instant it connects.</small></div></li>
+     <li><span class="n">2</span><div><b>Frame recognised</b><small>Source MAC matches a watched device — that’s a known person.</small></div></li>
+     <li><span class="n">3</span><div><b>Webhook fires — once</b><small>Absent→present edge only. No repeats, no flicker.</small></div></li>
+     <li><span class="n">4</span><div><b>Home Assistant reacts</b><small>Lights on, fan on — whatever “welcome home” means at your place.</small></div></li>
+    </ol>
+   </div>
+   <div class="log" id="log" aria-live="polite">
+    <p class="show"><span class="t">[watcher]</span> listening on wlan0 · 2 devices · effectively no CPU</p>
+   </div>
+   <div class="demo-f">
+    <button class="btn pri sm" id="simBtn" type="button">Simulate an arrival</button>
+    <button class="btn sm" id="resetBtn" type="button">Reset</button>
+    <span class="stat" id="demoStat">idle · ~11 MB RAM</span>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- STATS -->
+<div class="stats" aria-label="Key numbers">
+ <div class="wrap">
+  <div class="stat-c"><b>~<span data-count="11">11</span><i> MB</i></b><span>RAM in production</span></div>
+  <div class="stat-c"><b><span data-count="0">0</span></b><span>Dependencies · stdlib only</span></div>
+  <div class="stat-c"><b><span data-count="0.4">0.4</span><i> s</i></b><span>Probe interval in-window</span></div>
+  <div class="stat-c"><b>~<span data-count="1">1</span><i> s</i></b><span>Join → webhook, author’s home</span></div>
+  <div class="stat-c"><b><span data-count="16">16</span></b><span>Tests · CI 3.9 / 3.11 / 3.12</span></div>
+ </div>
+</div>
+
+<!-- HOW -->
+<section class="alt" id="how">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">How it works</p>
+   <h2>Three detection paths. Whichever sees the phone first wins.</h2>
+   <p>A tiny per-device state machine (<span class="mono">unknown → present → absent → present</span>) turns raw sightings into one clean arrival event — and “left” only after 90 seconds of silence.</p>
+  </div>
+  <div class="grid3 rv">
+   <article class="cell">
+    <span class="no">PATH 01 · PASSIVE</span>
+    <h3>Sniff the join announcement</h3>
+    <p>A raw <code>AF_PACKET</code> socket reads every Ethernet frame on the interface. If the source MAC matches a watched device, it’s home. Phones broadcast ARP, DHCP and mDNS the moment they join — so this path is usually instant, and it sleeps in the kernel instead of polling.</p>
+    <p class="spec">socket: AF_PACKET, SOCK_RAW<br>wake-up: select() on packets<br>cost: effectively no CPU</p>
+   </article>
+   <article class="cell">
+    <span class="no">PATH 02 · ACTIVE</span>
+    <h3>Politely ask: “are you there yet?”</h3>
+    <p>Hand-built ARP request frames — bytes assembled manually with <code>struct</code> — sent to the phone’s MAC at its known IP, plus a broadcast. Fast during each person’s expected arrival window, gentle outside it.</p>
+    <p class="spec">in-window: every 0.4 s<br>outside: every 2 s<br>per-device windows, overnight OK</p>
+   </article>
+   <article class="cell">
+    <span class="no">PATH 03 · SWEEP</span>
+    <h3>Roll-call the subnet</h3>
+    <p>Broadcast ARP requests sweep the local subnet so a phone that got a new DHCP lease is found and its address learned automatically. Self-healing, no manual IP bookkeeping.</p>
+    <p class="spec">in-window: every 4 s<br>outside: every 30 s<br>default scope: local /24</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">Why Homecoming</p>
+   <h2>Built for real homes, not demo homes.</h2>
+   <p>Every design decision came from something that actually broke on a real family network first — then got fixed, tested and documented.</p>
+  </div>
+  <div class="feat rv">
+   <article><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M4 4l16 16"/></svg>
+    <div><h3>Nothing to install on phones</h3><p>Works for parents, guests, anyone whose phone joins your Wi-Fi. No permissions, no battery drain, no “the app got killed again”.</p></div></article>
+   <article><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+    <div><h3>Sub-second after join</h3><p>Passive listening catches the join announcement itself. On the author’s setup the MAC was seen in well under a second; the webhook fired about a second after joining.</p></div></article>
+   <article><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 13h.01M11 13h.01M7 5v3M17 5v3"/></svg>
+    <div><h3>Works with a dumb ISP router</h3><p>No router API, OpenWrt or UniFi required. Any always-on Linux box on the same LAN will do — old laptop, Raspberry Pi, mini PC.</p></div></article>
+   <article><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div><h3>Private by design</h3><p>No GPS, no location history, no cloud account. Nothing leaves your network except the webhook you configure — and logs mask MAC addresses.</p></div></article>
+   <article><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.4c1.6.7 2.5 2.2 2.5 4.6"/></svg>
+    <div><h3>Knows <em>who</em>, not just “someone”</h3><p>Each MAC is a person, with its own webhook. Mum’s arrival and Dad’s arrival can trigger completely different automations.</p></div></article>
+   <article><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg>
+    <div><h3>Effectively no CPU</h3><p>It sleeps in the kernel waiting for packets and wakes only to send a tiny probe. ~11 MB RAM alongside Home Assistant on an old laptop — runs like butter, decade-old hardware included.</p></div></article>
+   <article><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    <div><h3>Window-aware &amp; anti-flap</h3><p>Probes fast (0.4 s) only in expected arrival windows, gently (2 s) otherwise. Arrival fires once on the edge; “left” needs 90 s of silence, so sleeping phones never flicker your lights.</p></div></article>
+   <article><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" aria-hidden="true"><path d="M8 7h13M8 12h13M8 17h13M3.5 7h.01M3.5 12h.01M3.5 17h.01"/></svg>
+    <div><h3>One file, zero dependencies</h3><p>Pure Python 3.9+ standard library. Nothing to install, nothing to update, nothing to break — and commented to be read and learned from, not just run.</p></div></article>
+  </div>
+  <div class="ctas rv" style="margin-top:38px">
+   <a class="btn pri" href="https://github.com/surya-alluri/Homecoming" rel="noopener">Get Homecoming — it’s free</a>
+   <a class="btn" href="#install">Jump to the 4-step install</a>
+  </div>
+ </div>
+</section>
+
+<!-- COMPARE -->
+<section class="alt" id="compare">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">Honest comparison</p>
+   <h2>How it stacks up against the usual ways.</h2>
+  </div>
+  <table class="tbl rv">
+   <thead><tr><th scope="col">Approach</th><th scope="col">Phone app?</th><th scope="col">Speed</th><th scope="col">Knows who?</th><th scope="col">Downsides</th></tr></thead>
+   <tbody>
+    <tr class="me"><td data-l="Approach">Homecoming</td><td data-l="Phone app?"><span class="no2">No</span></td><td data-l="Speed">Sub-second after join</td><td data-l="Knows who?"><span class="yes">Yes</span></td><td data-l="Downsides">Linux box on LAN; phone must join Wi-Fi</td></tr>
+    <tr><td data-l="Approach">GPS geofence (Companion app, Life360)</td><td data-l="Phone app?">Yes + always-on location</td><td data-l="Speed">Minutes, drifty</td><td data-l="Knows who?">Yes</td><td data-l="Downsides">Battery, background-kill, privacy</td></tr>
+    <tr><td data-l="Approach">Ping / nmap scanning</td><td data-l="Phone app?">No</td><td data-l="Speed">10 s – minutes</td><td data-l="Knows who?">By IP</td><td data-l="Downsides">Sleeping phones don’t answer; flaps</td></tr>
+    <tr><td data-l="Approach">Router API (UniFi / OpenWrt / pfSense)</td><td data-l="Phone app?">No</td><td data-l="Speed">Fast</td><td data-l="Knows who?">Yes</td><td data-l="Downsides">Needs a supported router</td></tr>
+    <tr><td data-l="Approach">Bluetooth beacons (ESPresense)</td><td data-l="Phone app?">Beacon / app</td><td data-l="Speed">Fast, room-level</td><td data-l="Knows who?">Yes</td><td data-l="Downsides">Extra hardware per room</td></tr>
+    <tr><td data-l="Approach">Door / motion sensors</td><td data-l="Phone app?">No</td><td data-l="Speed">Instant</td><td data-l="Knows who?">Someone, not who</td><td data-l="Downsides">Can’t tell family from guests</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<!-- INSTALL -->
+<section id="install">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">Quick start</p>
+   <h2>Running in four steps. Dry-run first.</h2>
+  </div>
+  <div class="install">
+   <ol class="ol rv">
+    <li><h3>Set the phone to its device MAC</h3><p>On the phone, open your home Wi-Fi details and set “MAC address type / Privacy” → <strong>Use device MAC</strong> for your home network only, then copy the MAC shown. Other networks keep the randomised one.</p></li>
+    <li><h3>Clone &amp; configure</h3><p>Copy the example config, set your interface (<span class="mono">ip link</span>), names, MACs and arrival windows. Webhook secrets stay in environment variables — never in the config file.</p></li>
+    <li><h3>Dry-run and toggle Wi-Fi</h3><p>Run with <span class="mono">--dry-run</span>, toggle the phone’s Wi-Fi off and on, and watch for the <span class="mono">arrived</span> log line about a second after it rejoins.</p></li>
+    <li><h3>Connect Home Assistant</h3><p>Create a webhook-triggered automation (example YAML is in the repo). The watcher reports every arrival; Home Assistant decides what it means — time window, once per day, which lights.</p></li>
+   </ol>
+   <div class="rv">
+    <div class="term">
+     <div class="term-h"><i></i><i></i><i></i><span>terminal — homecoming</span></div>
+     <pre><span class="c"># 1 · get it</span>
+<span class="p">$</span> git clone https://github.com/surya-alluri/Homecoming.git
+<span class="p">$</span> cd Homecoming
+
+<span class="c"># 2 · configure</span>
+<span class="p">$</span> cp examples/config.example.json config.json
+<span class="c">#    edit: interface, names, MACs, windows</span>
+<span class="p">$</span> python3 homecoming.py --config config.json --check-config
+<span class="g">config OK · 2 devices</span>
+
+<span class="c"># 3 · dry-run, then toggle phone Wi-Fi</span>
+<span class="p">$</span> sudo python3 homecoming.py --config config.json --dry-run
+<span class="g">arrived  alice-phone  (passive, 0.8s after join)</span></pre>
+     <div class="copyrow">
+      <button class="copybtn" type="button" data-copy="git clone https://github.com/surya-alluri/Homecoming.git">Copy clone command</button>
+      <button class="copybtn" type="button" data-copy="cp examples/config.example.json config.json && python3 homecoming.py --config config.json --check-config">Copy configure command</button>
+      <button class="copybtn" type="button" data-copy="sudo python3 homecoming.py --config config.json --dry-run">Copy dry-run command</button>
+     </div>
+    </div>
+    <div class="req"><b>You need</b>
+     An always-on Linux machine on the same LAN/subnet as the phones, Python 3.9+, and each phone’s MAC address. Raw packet sockets need root or the <span class="mono">CAP_NET_RAW</span> capability — the included systemd unit runs as an unprivileged user with only that one capability. Any HTTP POST target works; Home Assistant is the primary home.
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CONFIG -->
+<section class="alt">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">Configuration highlights</p>
+   <h2>One JSON file. Sensible defaults.</h2>
+   <p>Webhook payload: <span class="mono-chip">{"event":"arrived","device":"alice-phone","timestamp":"…","ip":"192.168.1.50"}</span></p>
+  </div>
+  <div class="cfg rv">
+   <div><code>interface</code><p>Network interface on the home LAN — <span class="mono">wlan0</span>, <span class="mono">eth0</span>… (see <span class="mono">ip link</span>).</p></div>
+   <div><code>devices[].mac / name</code><p>The phone’s device MAC and a friendly name used in logs and the webhook payload.</p></div>
+   <div><code>devices[].webhook_url</code><p>POSTed on arrival. Supports <span class="mono">${ENV_VAR}</span> so secrets never sit in the file.</p></div>
+   <div><code>devices[].windows</code><p>Expected arrival windows per person — days, start, end; overnight windows OK.</p></div>
+   <div><code>probe_interval_fast / _slow</code><p>ARP probe cadence in / out of window. Defaults: 0.4 s / 2.0 s.</p></div>
+   <div><code>away_after_seconds</code><p>Silence before a device counts as “left”. Default: 90 s of anti-flap.</p></div>
+   <div><code>sweep_interval_fast / _slow</code><p>Subnet sweep cadence. Defaults: 4 s / 30 s, local /24.</p></div>
+   <div><code>send_left_events</code><p>Optionally POST a webhook when a device leaves, too.</p></div>
+   <div><code>state_file</code><p>Remembers learned IPs across restarts, so DHCP changes heal themselves.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- LIMITS -->
+<section>
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">Honest limits</p>
+   <h2>What it can’t do — said out loud.</h2>
+   <p>No marketing fog. If one of these is a deal-breaker for your home, you’ll know before you clone.</p>
+  </div>
+  <div class="limits rv">
+   <article><h3>It detects the phone, not the person</h3><p>Phone left at home, dead, or with Wi-Fi off means no arrival event. For most homes that’s the right trade-off — but know it.</p></article>
+   <article><h3>Device MAC required</h3><p>Each phone must use its stable device MAC on your home Wi-Fi. If it forgets the network or resets, set it again — randomised MACs silently break recognition.</p></article>
+   <article><h3>Same network segment</h3><p>Client/AP isolation, guest networks and separate VLANs hide phones from the watcher. That’s those features doing their job.</p></article>
+   <article><h3>Instant <em>after</em> the phone joins</h3><p>Detection is immediate once the phone is on Wi-Fi. How fast a screen-off phone decides to join at the gate is up to the phone — seconds to minutes.</p></article>
+   <article><h3>Your network, with consent</h3><p>Only run this on your own network, watching devices of people who know and agree. Arrival times are personal data.</p></article>
+   <article><h3>Linux only, for now</h3><p>Raw <span class="mono">AF_PACKET</span> sockets are a Linux thing. Windows support is on the research list, not promised.</p></article>
+  </div>
+ </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="dark">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">Roadmap</p>
+   <h2>Where Homecoming goes next.</h2>
+  </div>
+  <ul class="road rv">
+   <li><span>Next</span><b>MQTT output</b><p>Publish arrivals to MQTT alongside webhooks, for broker-based setups.</p></li>
+   <li><span>Next</span><b>HA device_tracker example</b><p>An optional Home Assistant device_tracker template, ready to paste.</p></li>
+   <li><span>Exploring</span><b>IPv6 neighbour discovery</b><p>ND sightings as a fourth detection path for IPv6-first networks.</p></li>
+   <li><span>Exploring</span><b>.deb / install script</b><p>One-command install, plus a setup wizard and HA add-on / HACS packaging under research.</p></li>
+  </ul>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">FAQ</p>
+   <h2>Questions, answered straight.</h2>
+  </div>
+  <div class="faq rv">
+   <details><summary>Does it need an app on the phone?</summary><p>No. Nothing is installed on the phone, no location permission, no battery drain. Homecoming listens on your home network for the phone joining Wi-Fi — that’s the whole trick.</p></details>
+   <details><summary>What hardware do I need?</summary><p>Any always-on Linux machine on the same LAN as the phones — an old laptop, Raspberry Pi or mini PC — with Python 3.9+. It uses ~11 MB RAM and effectively no CPU, so it happily shares a box with Home Assistant.</p></details>
+   <details><summary>Does it work without Home Assistant?</summary><p>Yes. Home Assistant is the primary target and ships with an example automation, but anything that accepts an HTTP POST works — Node-RED, a script of your own, whatever you run.</p></details>
+   <details><summary>Is my family being tracked?</summary><p>There is no GPS and no cloud. Detection happens locally; nothing leaves your home except the webhook you configure, and logs mask MAC addresses. Still: only watch devices of people who know and agree.</p></details>
+   <details><summary>Why “use device MAC”?</summary><p>Phones randomise their MAC per network for privacy. On your own home Wi-Fi you want the stable device MAC so the watcher recognises the badge. Every other network keeps the randomised one.</p></details>
+   <details><summary>How fast is it, really?</summary><p>Detection is sub-second after the phone joins Wi-Fi; on the author’s home setup the webhook fired about a second after joining. The variable part is how quickly the phone itself decides to join.</p></details>
+   <details><summary>What does it cost?</summary><p>Nothing. Homecoming is free and open source under MIT OR Apache-2.0 — use it, fork it, ship it in your own projects. A star on GitHub means a lot.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- REFERENCES + CREATOR -->
+<section class="alt">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">Standing on shoulders</p>
+   <h2>References &amp; prior art.</h2>
+   <p>Homecoming is one answer to presence detection, not the only one. These projects and specs informed it — full links live in the <a href="https://github.com/surya-alluri/Homecoming" rel="noopener">repository README</a>.</p>
+  </div>
+  <div class="refs rv" aria-label="References">
+   <span>room-assistant</span><span>openwrt-ha-presence</span><span>ESPectre</span><span>iphonedetect</span><span>Bermuda</span><span>ESPresense</span><span>Home Assistant webhook docs</span><span>RFC 826 · ARP</span><span>RFC 2131 · DHCP</span><span>RFC 6762 · mDNS</span>
+  </div>
+
+  <div style="height:56px"></div>
+  <div class="creator rv">
+   <div class="avatar" aria-hidden="true">SA</div>
+   <div>
+    <h3>Surya Alluri</h3>
+    <p class="role">Creator · designer · battle-tester</p>
+    <p>Homecoming was designed, directed and battle-tested by Surya Alluri on a real family network — vibe-coded with Muse by Meta, with every design decision earned from something that broke at home first. Tech enthusiast into home automation, robotics, AI and self-hosted infrastructure. Instagram: <strong>@alluri.surya</strong></p>
+   </div>
+   <div class="links">
+    <a class="btn pri sm" href="https://github.com/surya-alluri/Homecoming" rel="noopener">Star Homecoming</a>
+    <a class="btn sm" href="https://github.com/surya-alluri" rel="noopener">Surya on GitHub</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="dark final">
+ <div class="wrap rv">
+  <p class="kick">Built at home, for home</p>
+  <h2>Let your home say <em>welcome back.</em></h2>
+  <p class="lede">Clone it, dry-run it, toggle your Wi-Fi — and watch the “arrived” line land about a second later. No app. No GPS. No cloud.</p>
+  <div class="ctas">
+   <a class="btn pri" href="https://github.com/surya-alluri/Homecoming" rel="noopener">Try Homecoming on GitHub</a>
+   <a class="btn" href="#install">Read the 4-step install</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 Surya Alluri · Homecoming · MIT OR Apache-2.0</span>
+  <span class="mono">no app · no gps · no cloud</span>
+  <nav aria-label="Footer">
+   <a href="#how">How it works</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+   <a href="https://github.com/surya-alluri/Homecoming" rel="noopener">GitHub</a>
+  </nav>
+ </div>
+</footer>
+
+<div id="net" role="status" aria-live="polite">
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="#e4572e"/><path d="M3 3l18 18"/></svg>
+ <div><b id="netTitle">You’re offline</b><p id="netMsg">This page still works — and so does Homecoming, which needs no cloud at all. GitHub and install links will reconnect when you’re back. Copy buttons still work.</p></div>
+ <button type="button" id="netClose" aria-label="Dismiss offline message">×</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+document.documentElement.classList.add("js");
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- offline / online ---- */
+var net=document.getElementById("net"),netT=document.getElementById("netTitle"),netM=document.getElementById("netMsg"),hideT=null,dismissed=false;
+function showNet(online){
+  clearTimeout(hideT);
+  net.classList.toggle("online",!!online);
+  if(online){netT.textContent="Back online";netM.textContent="Connection restored — GitHub and install links are live again. Welcome home.";net.classList.add("show");hideT=setTimeout(function(){net.classList.remove("show")},4200);}
+  else{netT.textContent="You’re offline";netM.textContent="This page still works — and so does Homecoming, which needs no cloud at all. GitHub and install links will reconnect when you’re back. Copy buttons still work.";if(!dismissed)net.classList.add("show");}
+}
+document.getElementById("netClose").addEventListener("click",function(){dismissed=true;net.classList.remove("show")});
+window.addEventListener("offline",function(){dismissed=false;showNet(false)});
+window.addEventListener("online",function(){showNet(true)});
+if(!navigator.onLine)showNet(false);
+
+/* ---- copy buttons (work offline) ---- */
+document.querySelectorAll("[data-copy]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var txt=b.getAttribute("data-copy"),old=b.textContent;
+    function done(){b.textContent="Copied ✓";setTimeout(function(){b.textContent=old},1800)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()});}
+    else fallback();
+    function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){b.textContent="Copy failed — select manually"}document.body.removeChild(ta)}
+  });
+});
+
+/* ---- arrival simulation ---- */
+var demo=document.getElementById("demo"),steps=[].slice.call(document.querySelectorAll("#steps li")),
+    log=document.getElementById("log"),state=document.getElementById("demoState"),stat=document.getElementById("demoStat"),
+    frames=["fDst","fSrc","fType","fPay"].map(function(id){return document.getElementById(id)}),
+    sim=document.getElementById("simBtn"),rst=document.getElementById("resetBtn"),timers=[],running=false;
+var lines=[
+ '<span class="t">[17:42:10]</span> <span class="o">frame</span> src=aa:bb:cc:dd:ee:01 ethertype=0x0806 (ARP)',
+ '<span class="t">[17:42:10]</span> match: <b>alice-phone</b> · absent → present',
+ '<span class="t">[17:42:11]</span> <span class="g">POST</span> /api/webhook/•••••• {"event":"arrived","device":"alice-phone"}',
+ '<span class="t">[17:42:11]</span> <span class="g">home assistant</span> automation “welcome home” → lights on'
+];
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function reset(){
+  clearTimers();running=false;sim.disabled=false;sim.textContent="Simulate an arrival";
+  demo.classList.remove("live");state.textContent="Watcher listening";stat.textContent="idle · ~11 MB RAM";
+  steps.forEach(function(s){s.classList.remove("on")});
+  frames.forEach(function(f){f.classList.remove("hit")});
+  log.innerHTML='<p class="show"><span class="t">[watcher]</span> listening on wlan0 · 2 devices · effectively no CPU</p>';
+}
+function run(){
+  if(running)return;reset();running=true;sim.disabled=true;sim.textContent="Arriving…";
+  var gap=reduced?60:720;
+  steps.forEach(function(s,i){
+    timers.push(setTimeout(function(){
+      s.classList.add("on");
+      if(i===0)frames.forEach(function(f){f.classList.add("hit")});
+      if(i===1){demo.classList.add("live");state.textContent="Arrival recognised"}
+      var p=document.createElement("p");p.innerHTML=lines[i];log.appendChild(p);
+      requestAnimationFrame(function(){p.classList.add("show")});
+      if(i===steps.length-1){stat.textContent="webhook delivered · ~1s after join";sim.disabled=false;sim.textContent="Simulate again";running=false}
+    },gap*(i+1)));
+  });
+}
+sim.addEventListener("click",run);
+rst.addEventListener("click",reset);
+/* auto-play once when hero demo is visible */
+if("IntersectionObserver" in window&&!reduced){
+  var played=false,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){played=true;timers.push(setTimeout(run,650));io.disconnect()}})},{threshold:.35});
+  io.observe(demo);
+}
+
+/* ---- scroll reveal + counters ---- */
+function count(el){
+  var target=parseFloat(el.getAttribute("data-count")),dec=String(el.getAttribute("data-count")).indexOf(".")>-1;
+  if(reduced||target===0){el.textContent=dec?target.toFixed(1):target;return}
+  var t0=null;
+  function tick(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/900,1),v=target*(1-Math.pow(1-k,3));
+    el.textContent=dec?v.toFixed(1):Math.round(v);if(k<1)requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+}
+if("IntersectionObserver" in window){
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io2.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){io2.observe(el)});setTimeout(function(){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})},3500);
+  var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);io3.unobserve(e.target)}})},{threshold:.6});
+  document.querySelectorAll("[data-count]").forEach(function(el){io3.observe(el)});
+}else{
+  document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
+}
+})();
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>

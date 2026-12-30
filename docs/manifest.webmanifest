@@ -1,0 +1,10 @@
+{
+  "name": "Homecoming",
+  "short_name": "Homecoming",
+  "description": "Wi-Fi presence detection for Home Assistant. No app, no GPS, no cloud.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#e4572e",
+  "icons": []
+}
