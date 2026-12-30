@@ -7,6 +7,7 @@
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-blue.svg">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-brightgreen.svg">
   <img alt="Platform: Linux" src="https://img.shields.io/badge/platform-Linux-lightgrey.svg">
+  <img alt="Privacy first" src="https://img.shields.io/badge/privacy-first-1f7a4d.svg">
   <img alt="Vibe-coded" src="https://img.shields.io/badge/%F0%9F%8E%9B%EF%B8%8F-vibe--coded-purple.svg">
 </p>
 
@@ -25,6 +26,35 @@ Home Assistant on the same old laptop: **effectively no CPU usage** and about
 No companion app. No GPS tracking. No cloud account. No smart router required.
 Just the network you already have. (Anything that accepts an HTTP POST works too,
 but Home Assistant is the home this was built for.)
+
+---
+
+## 🔒 Privacy first — the primary objective
+
+I built Homecoming for my own family, and privacy was the primary objective
+from day one — not a feature added later. My parents should not need an app on
+their phones, location tracking, or a cloud account just so the lights turn on
+when they reach home.
+
+- **No app on their phones.** Nothing to install, no permissions to grant, no
+  battery drain, nothing for a battery saver to kill.
+- **No GPS, no location tracking, no location history.** Homecoming never knows
+  where anyone is — only that a known phone joined the home Wi-Fi.
+- **No cloud, no accounts, no telemetry, no analytics.** There is no server to
+  sign up for and nothing phones home. Ever.
+- **MAC addresses never leave your LAN.** Detection happens on a machine inside
+  your house, listening to broadcasts your phones already send on your own
+  network.
+- **Only a local webhook fires.** The single network call Homecoming makes is
+  the POST *you* configure — normally to Home Assistant on the same network.
+- **Data stays home.** Config and state live in local files on your machine.
+  Even the logs mask MAC addresses.
+
+Honest limits, said out loud: a MAC address seen at a time is still a record
+of someone's routine, so treat logs that way and only watch devices of people
+who know and agree. Homecoming detects a *phone joining Wi-Fi*, not a person
+walking through the door. Privacy-first means the data never leaves home — it
+does not remove the need for consent inside it.
 
 ---
 
