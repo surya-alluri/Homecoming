@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Homecoming — Wi-Fi Presence Detection for Home Assistant</title>
-<meta name="description" content="Homecoming detects the moment a phone joins home Wi-Fi and fires a Home Assistant webhook. No app, no GPS, no cloud — ~11 MB RAM, zero dependencies.">
+<meta name="description" content="Privacy-first presence detection: Homecoming detects the moment a phone joins home Wi-Fi and fires a local Home Assistant webhook. No app, no GPS, no cloud, no telemetry — data stays home.">
 <meta name="keywords" content="Home Assistant, presence detection, Wi-Fi, MAC address, ARP, webhook, home automation, Python, open source">
 <meta name="author" content="Surya Alluri">
 <meta name="robots" content="index,follow">
@@ -253,7 +253,7 @@ noscript .ns{display:block;background:var(--orgbg);border-bottom:1.5px solid var
    <span>Homecoming<small>BY SURYA ALLURI</small></span>
   </a>
   <nav aria-label="Sections">
-   <a href="#how">How it works</a><a href="#features">Features</a><a href="#compare">Compare</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+   <a href="#privacy">Privacy</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#compare">Compare</a><a href="#install">Install</a><a href="#faq">FAQ</a>
   </nav>
   <a class="btn pri sm" href="https://github.com/surya-alluri/Homecoming" rel="noopener">Try it on GitHub</a>
  </div>
@@ -264,7 +264,7 @@ noscript .ns{display:block;background:var(--orgbg);border-bottom:1.5px solid var
 <div class="hero">
  <div class="wrap">
   <div>
-   <p class="kick">Presence detection · Home Assistant first</p>
+   <p class="kick">Privacy first · Presence detection · Home Assistant first</p>
    <h1>Your home knows the moment <em>family arrives.</em></h1>
    <p class="lede">Know the moment a phone joins home Wi-Fi. <strong>No app. No GPS. No cloud.</strong> Homecoming recognises whose phone it is and fires a webhook — so the lights, fan and welcome-home automations react in about a second.</p>
    <p class="mech">passive ARP / DHCP / mDNS listening + window-aware ARP probes<br>→ absent→present edge → one webhook → Home Assistant</p>
@@ -314,6 +314,34 @@ noscript .ns{display:block;background:var(--orgbg);border-bottom:1.5px solid var
   <div class="stat-c"><b><span data-count="16">16</span></b><span>Tests · CI 3.9 / 3.11 / 3.12</span></div>
  </div>
 </div>
+
+<!-- PRIVACY -->
+<section id="privacy">
+ <div class="wrap">
+  <div class="sec-h rv">
+   <p class="kick">Privacy first · The primary objective</p>
+   <h2>Built so family presence needs no app, no GPS, no cloud.</h2>
+   <p>I built Homecoming for my own family, and privacy was the primary objective from day one — not a feature added later. My parents should not need an app on their phones, location tracking, or a cloud account just so the lights turn on when they reach home.</p>
+  </div>
+  <div class="grid3 rv">
+   <article class="cell">
+    <span class="no">NOTHING ON THEIR PHONES</span>
+    <h3>No app, no GPS, no accounts</h3>
+    <p>Nothing to install, no permissions, no battery drain. No location tracking and no location history — Homecoming never knows where anyone is, only that a known phone joined the home Wi-Fi.</p>
+   </article>
+   <article class="cell">
+    <span class="no">NOTHING LEAVES HOME</span>
+    <h3>MAC addresses stay on your LAN</h3>
+    <p>Detection runs on a machine inside your house, listening to broadcasts phones already send. No cloud, no telemetry, no analytics — the only call it makes is the local webhook you configure.</p>
+   </article>
+   <article class="cell">
+    <span class="no">DATA STAYS HOME</span>
+    <h3>Local files, masked logs</h3>
+    <p>Config and state are plain local files; logs mask MAC addresses. Delete them and Homecoming forgets everything. Still: only watch devices of people who know and agree.</p>
+   </article>
+  </div>
+ </div>
+</section>
 
 <!-- HOW -->
 <section class="alt" id="how">
