@@ -29,6 +29,17 @@ No companion app. No GPS tracking. No cloud account. No smart router required.
 Just the network you already have. (Anything that accepts an HTTP POST works too,
 but Home Assistant is the home this was built for.)
 
+## ▶ Watch the video
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=Hju4p2XZQ-4"><img src="https://img.youtube.com/vi/Hju4p2XZQ-4/hqdefault.jpg" alt="Watch: The House Knows You're Home — No App, No GPS, No Cloud | Homecoming" width="640"></a>
+</p>
+
+<p align="center"><strong><a href="https://www.youtube.com/watch?v=Hju4p2XZQ-4">The House Knows You're Home — No App, No GPS, No Cloud</a></strong> · 3:02 · on the <a href="https://www.youtube.com/@HomecomingHA">Homecoming YouTube channel</a></p>
+
+Three minutes on why Homecoming exists, how it notices an arrival, and what
+privacy-first presence detection looks like in a real home.
+
 ---
 
 ## 🔒 Privacy first — the primary objective
