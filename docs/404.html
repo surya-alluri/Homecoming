@@ -10,6 +10,7 @@
 <meta name="author" content="Surya Alluri">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Homecoming — Wi-Fi Presence Detection for Home Assistant">
 <meta property="og:description" content="Know the moment a phone joins home Wi-Fi. No app. No GPS. No cloud. Built primarily for Home Assistant.">
 <meta property="og:site_name" content="Homecoming">
@@ -28,7 +29,7 @@
 <meta name="theme-color" content="#e4572e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4f1ea'/%3E%3Cpath d='M12 34 32 16l20 18v18H38V40H26v12H12z' fill='none' stroke='%23141414' stroke-width='4'/%3E%3Ccircle cx='32' cy='33' r='5' fill='%23e4572e'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Homecoming","description":"Instant home-arrival detection by MAC address for Home Assistant. No phone app, no GPS, no cloud, effectively no CPU.","author":{"@type":"Person","name":"Surya Alluri","url":"https://github.com/surya-alluri"},"codeRepository":"https://github.com/surya-alluri/Homecoming","programmingLanguage":"Python","runtimePlatform":"Linux, Python 3.9+","license":"MIT OR Apache-2.0","keywords":"home-assistant, presence-detection, arp, mac-address, webhook, wifi"}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Homecoming","description":"Instant home-arrival detection by MAC address for Home Assistant. No phone app, no GPS, no cloud, effectively no CPU.","author":{"@type":"Person","name":"Surya Alluri","url":"https://github.com/surya-alluri"},"codeRepository":"https://github.com/surya-alluri/Homecoming","programmingLanguage":"Python","runtimePlatform":"Linux, Python 3.9+","license":["https://opensource.org/license/mit","https://www.apache.org/licenses/LICENSE-2.0"],"keywords":"home-assistant, presence-detection, arp, mac-address, webhook, wifi","url":"https://surya-alluri.github.io/Homecoming/","image":"https://raw.githubusercontent.com/surya-alluri/Homecoming/main/assets/social-preview.png","downloadUrl":"https://github.com/surya-alluri/Homecoming","applicationCategory":"HomeAutomation","operatingSystem":"Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -36,6 +37,9 @@
 {"@type":"Question","name":"What hardware does Homecoming need?","acceptedAnswer":{"@type":"Answer","text":"Any always-on Linux machine on the same LAN as the phones — an old laptop, Raspberry Pi or mini PC — running Python 3.9 or newer."}},
 {"@type":"Question","name":"Does it work without Home Assistant?","acceptedAnswer":{"@type":"Answer","text":"Yes. Home Assistant is the primary target, but anything that accepts an HTTP POST webhook works, such as Node-RED or your own script."}},
 {"@type":"Question","name":"Is my location tracked?","acceptedAnswer":{"@type":"Answer","text":"No GPS and no cloud. Detection happens locally on your network; nothing leaves home except the webhook you configure."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Homecoming","url":"https://surya-alluri.github.io/Homecoming/","description":"Privacy-first Wi-Fi presence detection for Home Assistant. No app, no GPS, no cloud.","author":{"@type":"Person","name":"Surya Alluri","url":"https://github.com/surya-alluri"},"inLanguage":"en"}
 </script>
 <style>
 :root{--paper:#f4f1ea;--white:#fffdf9;--ink:#141414;--mut:#57534b;--line:#d8d2c4;--org:#e4572e;--orgd:#b93a17;--orgbg:#fdeee7;--dark:#171512;--ok:#1c7a3d;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
