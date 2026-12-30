@@ -8,6 +8,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Project video (3:02) and eight 30-second Shorts on the
+  [Homecoming YouTube channel](https://www.youtube.com/@HomecomingHA),
+  covering the hook, router lag, how detection works, privacy, family
+  arrivals, automations, comparisons and honest limits.
+- Website Watch section (click-to-load, nothing sent to YouTube before
+  play) and a scrollable Shorts row with crisp local poster frames.
+
 - Documentation guides: a documentation map (`docs/README.md`),
   configuration cookbook with copyable examples, Home Assistant setup
   guide, systemd service guide (install, logs, update, uninstall),
