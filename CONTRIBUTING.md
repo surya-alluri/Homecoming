@@ -20,13 +20,31 @@ Thanks for helping make home-arrival detection app-free and private. 🏠
 
 ```bash
 git clone https://github.com/surya-alluri/Homecoming.git
-cd homecoming
+cd Homecoming
 python3 -m unittest discover -s tests -v   # no network or root needed
 ```
 
 To try it live on your own LAN, copy `examples/config.example.json` to
 `config.json` (git-ignored), fill in your interface/MACs, and run with
 `--dry-run` first. See `docs/TROUBLESHOOTING.md` if it doesn't fire.
+
+## Improving documentation
+
+Documentation contributions are as welcome as code — this project is
+meant to be understood by a first-time reader.
+
+- Start from the [documentation map](docs/README.md): each guide
+  answers one kind of question. Put new material in the guide that
+  matches the reader's goal, and link to it instead of duplicating.
+- Write plainly first, technically second. Explain a term where it is
+  first used, or link to the [glossary](docs/GLOSSARY.md).
+- Every command in the docs must be copy-paste correct, including
+  capitalisation (`cd Homecoming`, not `cd homecoming` — Linux paths
+  are case-sensitive).
+- Examples use fake values only: `aa:bb:cc:dd:ee:01`-style MACs,
+  documentation IPs, placeholder webhook IDs. Never a real home's data.
+- If behaviour or config changes, update the README reference, the
+  relevant guide, and the changelog in the same pull request.
 
 ## Pull requests
 
