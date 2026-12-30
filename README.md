@@ -32,7 +32,7 @@ but Home Assistant is the home this was built for.)
 ## ▶ Watch the video
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=Hju4p2XZQ-4"><img src="https://img.youtube.com/vi/Hju4p2XZQ-4/hqdefault.jpg" alt="Watch: The House Knows You're Home — No App, No GPS, No Cloud | Homecoming" width="640"></a>
+  <a href="https://www.youtube.com/watch?v=Hju4p2XZQ-4"><img src="assets/video-thumbnail.png" alt="Watch: The House Knows You're Home — No App, No GPS, No Cloud | Homecoming" width="640"></a>
 </p>
 
 <p align="center"><strong><a href="https://www.youtube.com/watch?v=Hju4p2XZQ-4">The House Knows You're Home — No App, No GPS, No Cloud</a></strong> · 3:02 · on the <a href="https://www.youtube.com/@HomecomingHA">Homecoming YouTube channel</a></p>
