@@ -6,6 +6,17 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Documentation guides: a documentation map (`docs/README.md`),
+  configuration cookbook with copyable examples, Home Assistant setup
+  guide, systemd service guide (install, logs, update, uninstall),
+  FAQ, plain-language glossary, privacy checklist, and an examples
+  guide. README gained a Documentation section linking them all, and
+  Troubleshooting gained a symptom table for faster diagnosis.
+- Fixed clone instructions in README and CONTRIBUTING
+  (`cd Homecoming` — the repository folder is case-sensitive on Linux).
+
 ### Changed
 
 - Documentation: professional "Explanation" section replaces the ELI5
