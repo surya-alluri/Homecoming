@@ -7,6 +7,7 @@ read the whole repository to get one thing done.
 
 | Goal | Read this | Time |
 |---|---|---|
+| Watch it explained in 3 minutes | [Video + Shorts](https://www.youtube.com/@HomecomingHA) | 3 min |
 | Understand what Homecoming does | [Explanation in the README](../README.md#-explanation) | 2 min |
 | Install it and see my first `arrived` log | [Quick start in the README](../README.md#-quick-start) | 10 min |
 | Write a config for my family | [Configuration guide](CONFIGURATION.md) | 10 min |
