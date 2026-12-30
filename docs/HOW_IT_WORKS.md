@@ -112,7 +112,51 @@ dumb, honest sensor: *this MAC was seen; this MAC went quiet.*
 - Network load: a 42-byte frame per probe; the full sweep is ~253 tiny frames
   every 4 s in-window. Invisible next to normal home traffic.
 
-## Security and privacy choices
+## Privacy design — the primary objective
+
+Privacy is the primary objective of this project, ahead of speed and ahead of
+features. The design rule is simple: **family presence detection must not
+require an app on anyone's phone, GPS or location tracking, a cloud service,
+or an account.** Everything below follows from that rule.
+
+### What is seen
+
+- Broadcast frames (ARP / DHCP / mDNS) that phones already send on the local
+  network when they join Wi-Fi, plus replies to Homecoming's own ARP probes.
+- Only the source MAC address is matched against the watched list. Payloads
+  are not inspected, stored, or forwarded; unwatched devices are ignored.
+- Nothing outside the LAN is visible: no location, no browsing, no app usage,
+  no signal history. A phone that is away is simply not seen.
+
+### What is stored
+
+- The local config file you write (names, MAC addresses, windows, webhook
+  URLs) and small local state files (last-seen IP per device).
+- Logs with MAC addresses masked to the vendor half (`aa:bb:cc:**:**:**`).
+  Even masked, arrival times describe a routine — keep logs local and
+  short-lived, and only watch devices of people who know and agree.
+- No database, no history service, no analytics, no telemetry. Deleting the
+  config, state and logs deletes everything Homecoming knows.
+
+### What leaves the house
+
+- **Nothing, by default.** The only outbound call is the webhook POST you
+  configure, normally to Home Assistant on the same LAN. Point it at a local
+  address and no packet about your family's arrivals ever leaves the house.
+- There is no cloud account to create, no update check, no crash reporting,
+  no usage statistics. If the internet connection dies, Homecoming keeps
+  working exactly as before.
+
+### Randomised MAC addresses
+
+Phones randomise their MAC per network to stop tracking in public — that
+protection stays fully on everywhere else. For the home SSID only, the phone
+is set to its stable device MAC so the watcher can recognise it. That is a
+deliberate, visible trade: recognisable *at home, on your own network*, still
+randomised on every other network. If that trade is not acceptable for a
+device, do not watch that device.
+
+## Security choices
 
 - **Least privilege:** raw sockets need `CAP_NET_RAW`. The systemd unit runs as
   a dedicated unprivileged user with only that capability, `NoNewPrivileges`,
