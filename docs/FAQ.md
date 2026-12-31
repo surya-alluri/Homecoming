@@ -86,7 +86,7 @@ entered, or the watcher restarted with
 Yes — a [3-minute video](https://www.youtube.com/watch?v=Hju4p2XZQ-4)
 and eight 30-second Shorts (hook, privacy, how it works, family
 arrivals, automations, comparisons, honest limits) on the
-[Homecoming YouTube channel](https://www.youtube.com/@HomecomingHA),
+[Local Lab YouTube channel](https://www.youtube.com/@LocalLabHQ),
 also embedded in the [Shorts row on the website](https://surya-alluri.github.io/Homecoming/#shorts).
 
 ## Where do I ask for help?
