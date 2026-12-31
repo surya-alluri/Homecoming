@@ -6,10 +6,18 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- YouTube channel renamed to **Local Lab**
+  ([youtube.com/@LocalLabHQ](https://www.youtube.com/@LocalLabHQ)) — one
+  channel for Homecoming, PrintBridge and future projects, with a new
+  black-and-white LL logo, banner and "Your House Knows" video thumbnail.
+  All channel links and thumbnail images updated.
+
 ### Added
 
 - Project video (3:02) and eight 30-second Shorts on the
-  [Homecoming YouTube channel](https://www.youtube.com/@HomecomingHA),
+  [Local Lab YouTube channel](https://www.youtube.com/@LocalLabHQ),
   covering the hook, router lag, how detection works, privacy, family
   arrivals, automations, comparisons and honest limits.
 - Website Watch section (click-to-load, nothing sent to YouTube before

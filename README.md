@@ -10,7 +10,7 @@
   <img alt="Privacy first" src="https://img.shields.io/badge/privacy-first-1f7a4d.svg">
   <img alt="Vibe-coded" src="https://img.shields.io/badge/%F0%9F%8E%9B%EF%B8%8F-vibe--coded-purple.svg">
 </p>
-<p align="center"><a href="https://www.youtube.com/@HomecomingHA"><img alt="YouTube channel" src="https://img.shields.io/badge/YouTube-%40HomecomingHA-red?style=for-the-badge&logo=youtube"></a></p>
+<p align="center"><a href="https://www.youtube.com/@LocalLabHQ"><img alt="YouTube channel" src="https://img.shields.io/badge/YouTube-%40LocalLabHQ-red?style=for-the-badge&logo=youtube"></a></p>
 <p align="center"><a href="https://surya-alluri.github.io/Homecoming/"><img alt="Live website" src="https://img.shields.io/badge/Live_website-Visit_now-1f7a4d?style=for-the-badge"></a></p>
 <p align="center"><a href="https://surya-alluri.github.io/Homecoming/">👉 Take a look at the live website — animated demo, features, comparison and quick start.</a></p>
 
@@ -36,12 +36,12 @@ but Home Assistant is the home this was built for.)
   <a href="https://www.youtube.com/watch?v=Hju4p2XZQ-4"><img src="assets/video-thumbnail.png" alt="Watch: The House Knows You're Home — No App, No GPS, No Cloud | Homecoming" width="640"></a>
 </p>
 
-<p align="center"><strong><a href="https://www.youtube.com/watch?v=Hju4p2XZQ-4">The House Knows You're Home — No App, No GPS, No Cloud</a></strong> · 3:02 · on the <a href="https://www.youtube.com/@HomecomingHA">Homecoming YouTube channel</a></p>
+<p align="center"><strong><a href="https://www.youtube.com/watch?v=Hju4p2XZQ-4">The House Knows You're Home — No App, No GPS, No Cloud</a></strong> · 3:02 · on the <a href="https://www.youtube.com/@LocalLabHQ">Local Lab YouTube channel</a></p>
 
 Three minutes on why Homecoming exists, how it notices an arrival, and what
 privacy-first presence detection looks like in a real home.
 
-Eight 30-second Shorts explain the hook, privacy, how it works, family arrivals, automations, comparisons and honest limits — watch them in the [Shorts row on the website](https://surya-alluri.github.io/Homecoming/#shorts) or on the [Homecoming YouTube channel](https://www.youtube.com/@HomecomingHA).
+Eight 30-second Shorts explain the hook, privacy, how it works, family arrivals, automations, comparisons and honest limits — watch them in the [Shorts row on the website](https://surya-alluri.github.io/Homecoming/#shorts) or on the [Local Lab YouTube channel](https://www.youtube.com/@LocalLabHQ).
 
 ---
 
